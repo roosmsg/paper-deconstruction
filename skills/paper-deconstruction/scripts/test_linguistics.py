@@ -83,6 +83,47 @@ class LinguisticsAnalyzerTests(unittest.TestCase):
         self.assertIn("two comparison groups", body)
         self.assertNotIn("different language style", body)
 
+    def test_dutch_thesis_headings_bound_the_main_text(self) -> None:
+        document = (
+            "# Dankwoord\nIk dank iedereen die aan dit onderzoek heeft meegewerkt.\n\n"
+            "# Inhoudsopgave\nInleiding\nLiteratuur\nLiteratuurlijst\nBijlagen\n\n"
+            "# Hoofdstuk 1: Inleiding\nDit hoofdstuk beschrijft de aanleiding van het onderzoek.\n\n"
+            "# 2 Literatuur\nDit hoofdstuk bespreekt wat eerder onderzoek heeft laten zien.\n\n"
+            "# 3 Literatuuronderzoek\nDe zoekstrategie leverde twaalf bruikbare artikelen op.\n\n"
+            "# 4 Conclusies en aanbevelingen\nHet onderzoek beantwoordt de hoofdvraag met drie principes.\n\n"
+            "{heading}\nDeze regel hoort niet bij de hoofdtekst van de scriptie.\n"
+        )
+        headings = ("# Literatuur", "# Literatuurlijst", "# Referenties", "# Geraadpleegde bronnen",
+                    "# Bijlagen", "# Bijlage II", "## Bijlage A: Vragenlijst")
+        with tempfile.TemporaryDirectory() as tmp:
+            for index, heading in enumerate(headings):
+                for suffix in (".md", ".txt"):
+                    with self.subTest(heading=heading, suffix=suffix):
+                        path = Path(tmp) / f"scriptie-{index}{suffix}"
+                        content = document.format(heading=heading)
+                        if suffix == ".txt":
+                            content = content.replace("#", "").replace("\n ", "\n").lstrip()
+                        path.write_text(content, encoding="utf-8")
+                        body = load_text(path)
+                        self.assertIn("beschrijft de aanleiding", body)
+                        self.assertIn("eerder onderzoek heeft laten zien", body)
+                        self.assertIn("twaalf bruikbare artikelen", body)
+                        self.assertIn("drie principes", body)
+                        self.assertNotIn("hoort niet bij de hoofdtekst", body)
+                        self.assertIn("hoort niet bij de hoofdtekst", load_text(path, body_only=False))
+
+    def test_dutch_appendix_mention_in_a_sentence_does_not_cut(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "scriptie.txt"
+            path.write_text(
+                "Inleiding\nDe vragenlijst staat achterin dit rapport.\n"
+                "Bijlage A geeft extra voorbeelden.\nResultaten\nHet belangrijkste resultaat blijft zichtbaar.\n",
+                encoding="utf-8",
+            )
+            body = load_text(path)
+        self.assertIn("Bijlage A geeft extra voorbeelden.", body)
+        self.assertIn("resultaat blijft zichtbaar", body)
+
     def test_readme_stage_replay_abstract_has_seven_prose_sentences(self) -> None:
         abstract = SCRIPT.parents[3] / "examples" / "osdi-abstract-demo" / "abstract.md"
         if not abstract.is_file():

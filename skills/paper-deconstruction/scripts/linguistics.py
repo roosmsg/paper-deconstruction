@@ -126,7 +126,10 @@ BIBER_LABELS = {
     "f_67_neg_analytic": "Analytic negation (not)",
 }
 
-HEADING_PREFIX = r"^[ \t]*(?:#{1,6}[ \t]+)?(?:(?:\d+(?:\.\d+)*|[A-Z])[.)]?[ \t]+)?"
+HEADING_PREFIX = (
+    r"^[ \t]*(?:#{1,6}[ \t]+)?"
+    r"(?:(?:(?:chapter|hoofdstuk)[ \t]+)?(?:\d+(?:\.\d+)*|[A-Z])[.):]?[ \t]+)?"
+)
 HEADING_END = r"[ \t]*(?:#{1,6}[ \t]*)?\r?$"
 TAIL_HEADING_RE = re.compile(
     HEADING_PREFIX
@@ -137,6 +140,9 @@ TAIL_HEADING_RE = re.compile(
     r"|(?:electronic[ \t]+)?supplement(?:al|ary)?"
     r"(?:[ \t]+(?:materials?(?:[ \t]+and[ \t]+methods)?|information|data|methods|figures|tables))?"
     r"|supporting[ \t]+(?:information|materials?|data)"
+    r"|literatuur(?:lijst|opgave|verwijzingen)|referenties|referentielijst|bibliografie"
+    r"|bronnenlijst|bronvermelding(?:en)?|(?:geraadpleegde|gebruikte)[ \t]+(?:literatuur|bronnen)"
+    r"|bijlagen?(?:[ \t]+(?:[A-Z][0-9]*|[0-9]+|[IVX]+))?"
     r"|(?:附录|附錄)(?:[ \t]*[A-Z0-9]+)?|补充(?:材料|信息|数据)|補充(?:材料|資訊|資料))"
     r"(?:[ \t]*[:：–—][ \t]*[^\r\n]*|\.)?"
     + HEADING_END,
@@ -144,17 +150,27 @@ TAIL_HEADING_RE = re.compile(
 )
 DECLARATION_HEADING_RE = re.compile(
     HEADING_PREFIX + r"(?:acknowledg(?:e)?ments?|ethics[ \t]+statement|broader[ \t]+impact"
-    r"|reproducibility[ \t]+statement|disclaimer)" + HEADING_END,
+    r"|reproducibility[ \t]+statement|disclaimer|dankwoord)" + HEADING_END,
+    re.IGNORECASE | re.MULTILINE,
+)
+# In Dutch, these headings can name the reference list or a chapter in the main text.
+# They end the main text only when no main-text heading follows.
+AMBIGUOUS_TAIL_HEADING_RE = re.compile(
+    HEADING_PREFIX + r"(?-i:Literatuur|LITERATUUR|Bronnen|BRONNEN)" + HEADING_END,
     re.IGNORECASE | re.MULTILINE,
 )
 BODY_HEADING_RE = re.compile(
     HEADING_PREFIX + r"(?:introduction|background|(?:materials[ \t]+and[ \t]+)?methods?|results?"
     r"|findings|discussion|conclusions?|experiments?|evaluation|related[ \t]+work"
+    r"|inleiding|introductie|aanleiding|achtergrond|probleemstelling|theoretisch[ \t]+kader"
+    r"|literatuur(?:onderzoek|studie)|(?:onderzoeks)?methoden?|(?:onderzoeks)?methodologie|onderzoeksopzet"
+    r"|resultaten|bevindingen|evaluatie|experimenten"
+    r"|(?:conclusies?|discussie|aanbevelingen)(?:[ \t]+en[ \t]+(?:conclusies?|discussie|aanbevelingen))?"
     r"|引言|背景|研究方法|实验|实验结果|结果|讨论|结论)" + HEADING_END,
     re.IGNORECASE | re.MULTILINE,
 )
 CONTENTS_HEADING_RE = re.compile(
-    HEADING_PREFIX + r"(?:table[ \t]+of[ \t]+contents|contents|目录|目錄)" + HEADING_END,
+    HEADING_PREFIX + r"(?:table[ \t]+of[ \t]+contents|contents|inhoud(?:sopgave)?|目录|目錄)" + HEADING_END,
     re.IGNORECASE | re.MULTILINE,
 )
 
@@ -293,6 +309,7 @@ def _trim_tail_sections(text: str) -> str:
     headings = sorted(
         [(m.start(), m.end(), True) for m in TAIL_HEADING_RE.finditer(text)]
         + [(m.start(), m.end(), False) for m in DECLARATION_HEADING_RE.finditer(text)]
+        + [(m.start(), m.end(), False) for m in AMBIGUOUS_TAIL_HEADING_RE.finditer(text)]
     )
     for start, end, end_of_body in headings:
         if contents and contents.start() < start:

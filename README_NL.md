@@ -8,7 +8,7 @@
 
 [English](README.md) · Nederlands
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#snel-beginnen) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#direct-ontleden-vanuit-je-eigen-zotero-bibliotheek) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#scripts-om-te-tellen-en-stijl-te-meten) [![Tests](https://img.shields.io/badge/Tests-38_Cases-brightgreen)](#controle-en-tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#snel-beginnen) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#direct-ontleden-vanuit-je-eigen-zotero-bibliotheek) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#scripts-om-te-tellen-en-stijl-te-meten) [![Tests](https://img.shields.io/badge/Tests-40_Cases-brightgreen)](#controle-en-tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 *Dit is geen algemene pdf-samenvatter en geen pakket met standaardprompts. De skill leest papers rechtstreeks uit je eigen Zotero-bibliotheek of zoekt voorbeeldteksten uit je beoogde tijdschrift of congres. Daar maakt hij een werkwijze voor het schrijven van die je kunt terugzoeken, meten en hergebruiken, en die op je eigen materiaal steunt.*
 
@@ -334,9 +334,9 @@ python skills/paper-deconstruction/scripts/library.py search ./paper-materials/i
 
 ## Controle en tests
 
-- **38 geautomatiseerde tests van de scripts**:
+- **40 geautomatiseerde tests van de scripts**:
   - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**23 tests**): tellen van gemengde Chinese en Engelse tekst, onderliggende paragrafen niet dubbel tellen, weglaten wat niet bij de hoofdtekst hoort, meldingen bij foute records en kapotte links, beveiliging tegen het overschrijven van bronnen en harde links, zoeken op meerdere voorwaarden, en zoeken zonder resultaat.
-  - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**8 tests**): de 7 zinnen van StageReplay, `profile` en `compare` achter elkaar, beveiliging tegen overschrijven, LaTeX-commentaar verwijderen en binnen de hoofdmap blijven, de exacte grens tussen `TTR(<=200alpha)` en `MATTR(100)`, bewaking bij verschillende software, en terugval op alleen Python zonder `spaCy`.
+  - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**10 tests**): de 7 zinnen van StageReplay, `profile` en `compare` achter elkaar, beveiliging tegen overschrijven, LaTeX-commentaar verwijderen en binnen de hoofdmap blijven, de exacte grens tussen `TTR(<=200alpha)` en `MATTR(100)`, bewaking bij verschillende software, en terugval op alleen Python zonder `spaCy`.
   - [`test_zotero_local.py`](skills/paper-deconstruction/scripts/test_zotero_local.py) (**7 tests**): zoeken op titel, DOI en Zotero-link, collecties met subcollecties zonder dubbele items, collecties met dezelfde naam uit elkaar houden, opgeslagen en gekoppelde bijlagen vinden, en bijlagen met aanvullend materiaal herkennen.
 - **Proeven met echte papers**:
   - **Een hele Engelse paper van ACL 2024**: [Speculative Contrastive Decoding](https://aclanthology.org/2024.acl-short.5/) (ACL 2024 Short Papers). Alle 9 pagina's gelezen, 20 stukken hoofdtekst alinea voor alinea beschreven, 45 bouwstenen opgeslagen, 5 figuren en 2 tabellen gecontroleerd en 4 zoekopdrachten uitgeprobeerd.
@@ -389,7 +389,7 @@ paper-deconstruction/
             ├── linguistics.py             # Stijlmeting met corpuslinguïstiek (met terugval)
             ├── test_zotero_local.py       # 7 tests voor zoeken in Zotero en dubbele items
             ├── test_library.py            # 23 tests voor de bibliotheek
-            └── test_linguistics.py        # 8 tests voor de stijlmeting en de beveiliging
+            └── test_linguistics.py        # 10 tests voor de stijlmeting en de beveiliging
 ```
 
 ---

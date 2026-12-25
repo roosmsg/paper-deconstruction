@@ -8,7 +8,7 @@
 
 English · [Nederlands](README_NL.md)
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#quick-start) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#deconstruct-directly-from-your-local-zotero-library) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#local-measurement--stylometry-scripts) [![Tests](https://img.shields.io/badge/Tests-38_Cases-brightgreen)](#validation--tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#quick-start) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#deconstruct-directly-from-your-local-zotero-library) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#local-measurement--stylometry-scripts) [![Tests](https://img.shields.io/badge/Tests-40_Cases-brightgreen)](#validation--tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 *Not another generic PDF summarizer or boilerplate prompt pack — read papers directly from your local Zotero library or discover target-venue exemplars, turning them into traceable, quantified, reusable writing workflows grounded in your own evidence.*
 
@@ -333,9 +333,9 @@ python skills/paper-deconstruction/scripts/library.py search ./paper-materials/i
 
 ## Validation & Tests
 
-- **38 Automated Script Unit Tests**:
+- **40 Automated Script Unit Tests**:
   - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**23 tests**): Mixed CN/EN token counting, non-double-counted nested sections, non-body exclusions, malformed-record & broken-link diagnostics, source/hard-link overwrite protection, multi-filter search, and zero-hit handling.
-  - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**8 tests**): StageReplay 7-sentence verification, `profile`/`compare` round-trip, overwrite protection, LaTeX comment stripping & root-directory jail, exact `TTR(<=200alpha)` vs `MATTR(100)` boundary, cross-engine mismatch guard, and pure-Python fallback without `spaCy`.
+  - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**10 tests**): StageReplay 7-sentence verification, `profile`/`compare` round-trip, overwrite protection, LaTeX comment stripping & root-directory jail, exact `TTR(<=200alpha)` vs `MATTR(100)` boundary, cross-engine mismatch guard, and pure-Python fallback without `spaCy`.
   - [`test_zotero_local.py`](skills/paper-deconstruction/scripts/test_zotero_local.py) (**7 tests**): Title/DOI/Zotero-URL lookup, recursive collection + subcollection deduplication, duplicate collection disambiguation, stored/linked attachment resolution, and supplement detection.
 - **Real-Paper Walkthroughs**:
   - **Full English ACL 2024 Trial**: [Speculative Contrastive Decoding](https://aclanthology.org/2024.acl-short.5/) (ACL 2024 Short Papers) — 9 full pages read, 20 body source units annotated paragraph-by-paragraph, 45 library materials indexed, 5 figures & 2 tables verified, and 4 search queries exercised.
@@ -388,7 +388,7 @@ paper-deconstruction/
             ├── linguistics.py             # Corpus-linguistics stylometry engine (with fallback)
             ├── test_zotero_local.py       # 7 local Zotero lookup & deduplication unit tests
             ├── test_library.py            # 23 library unit tests
-            └── test_linguistics.py        # 8 stylometry & safety-guard unit tests
+            └── test_linguistics.py        # 10 stylometry & safety-guard unit tests
 ```
 
 ---
