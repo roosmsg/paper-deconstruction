@@ -17,7 +17,7 @@ from typing import Any
 
 
 KINDS = {"structure", "logic", "language", "figure", "table", "citation", "layout"}
-VENUE_TYPES = {"journal", "conference", "preprint", "thesis"}
+VENUE_TYPES = {"journal", "conference", "preprint"}
 UNIT_DEFINITION = (
     "Mixed counting unit: each Chinese character counts as 1; each continuous Latin-script word "
     "(such as English or Dutch) counts as 1 (an internal hyphen or apostrophe does not split it); "
@@ -137,7 +137,7 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
         if type(year) is not int or not 1 <= year <= 9999:
             error("year", "paper.year", "Must be an integer year from 1 to 9999")
         if not isinstance(paper.get("venue_type"), str) or paper["venue_type"] not in VENUE_TYPES:
-            error("venue_type", "paper.venue_type", "Must be journal/conference/preprint/thesis")
+            error("venue_type", "paper.venue_type", "Must be journal/conference/preprint")
     if not isinstance(source, dict):
         error("type", "source", "Must be an object")
     else:

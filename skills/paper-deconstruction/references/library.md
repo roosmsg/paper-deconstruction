@@ -34,7 +34,7 @@ One UTF-8 `record.json` per paper. The common fields are defined below. For unkn
 
 | Object | Fields and meaning |
 |---|---|
-| `paper` | `id`, `title`, `authors` array, `year` integer, `venue`, `venue_type` (`journal`/`conference`/`preprint`/`thesis`; for a thesis, `venue` is the university or program), `article_type`, `directions` array, `doi`, `url`, `version`, `selection_reason` |
+| `paper` | `id`, `title`, `authors` array, `year` integer, `venue`, `venue_type` (`journal`/`conference`/`preprint`), `article_type`, `directions` array, `doi`, `url`, `version`, `selection_reason` |
 | `source` | `text_path` and `pdf_path` are paths relative to the directory of the record; `coverage` is `complete` or `partial`; the `notes` array explains how much was obtained, how the paragraphs were checked, what is excluded from the count, and anomalies |
 | `sections` | Flat array of sections, with `id`, `title`, `parent_id` (`null` at the top level), the boolean `in_main_body` and the `paragraphs` array. Each paragraph is placed only in the section it directly belongs to and may not be repeated in the parent section |
 | `paragraphs` | `id`, `text`, `page`, `printed_page`, `location`, `count_in_body`, `main_function`, `supporting_functions` array, `omission_loss`, `relations` array, `evidence`, `interpretation`, `reuse`, `conditions` array |
