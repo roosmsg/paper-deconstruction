@@ -8,7 +8,7 @@
 
 English · [Nederlands](README_NL.md)
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#quick-start) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#deconstruct-directly-from-your-local-zotero-library) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#local-measurement--stylometry-scripts) [![Tests](https://img.shields.io/badge/Tests-41_Cases-brightgreen)](#validation--tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#quick-start) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#deconstruct-directly-from-your-local-zotero-library) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#local-measurement--stylometry-scripts) [![Tests](https://img.shields.io/badge/Tests-42_Cases-brightgreen)](#validation--tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 *Not another generic PDF summarizer or boilerplate prompt pack — read papers directly from your local Zotero library or discover target-venue exemplars, turning them into traceable, quantified, reusable writing workflows grounded in your own evidence.*
 
@@ -111,7 +111,7 @@ python skills/paper-deconstruction/scripts/zotero_local.py --all
 
 ### 1. Target-Driven Exemplar Selection
 
-- **Match your actual submission target**: Journal manuscripts study journal articles; conference papers study formal conference proceedings matched by track, length, and study type. Defaults to the past 3 years (expanding to 5 when scarce) and judges quality by full-text clarity rather than citation count alone.
+- **Match your actual submission target**: Journal manuscripts study journal articles; conference papers study formal conference proceedings matched by track, length, and study type; a thesis studies completed theses from the same program or degree level. Defaults to the past 3 years (expanding to 5 when scarce) and judges quality by full-text clarity rather than citation count alone.
 - **Keep versions & submission rules distinct**: Separates preprints, accepted manuscripts, and publisher-typeset versions, and records official submission guidelines independently from published layout observations. Already have specific papers? Verify sources and jump straight to deconstruction.
 
 ### 2. Four-Layer Deconstruction
@@ -333,8 +333,8 @@ python skills/paper-deconstruction/scripts/library.py search ./paper-materials/i
 
 ## Validation & Tests
 
-- **41 Automated Script Unit Tests**:
-  - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**23 tests**): Mixed CN/EN token counting, non-double-counted nested sections, non-body exclusions, malformed-record & broken-link diagnostics, source/hard-link overwrite protection, multi-filter search, and zero-hit handling.
+- **42 Automated Script Unit Tests**:
+  - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**24 tests**): Mixed CN/EN token counting, non-double-counted nested sections, non-body exclusions, malformed-record & broken-link diagnostics, source/hard-link overwrite protection, multi-filter search, and zero-hit handling.
   - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**11 tests**): StageReplay 7-sentence verification, `profile`/`compare` round-trip, overwrite protection, LaTeX comment stripping & root-directory jail, exact `TTR(<=200alpha)` vs `MATTR(100)` boundary, cross-engine mismatch guard, and pure-Python fallback without `spaCy`.
   - [`test_zotero_local.py`](skills/paper-deconstruction/scripts/test_zotero_local.py) (**7 tests**): Title/DOI/Zotero-URL lookup, recursive collection + subcollection deduplication, duplicate collection disambiguation, stored/linked attachment resolution, and supplement detection.
 - **Real-Paper Walkthroughs**:
@@ -387,7 +387,7 @@ paper-deconstruction/
             ├── library.py                 # Measurement, validation, indexing & search (stdlib)
             ├── linguistics.py             # Corpus-linguistics stylometry engine (with fallback)
             ├── test_zotero_local.py       # 7 local Zotero lookup & deduplication unit tests
-            ├── test_library.py            # 23 library unit tests
+            ├── test_library.py            # 24 library unit tests
             └── test_linguistics.py        # 11 stylometry & safety-guard unit tests
 ```
 

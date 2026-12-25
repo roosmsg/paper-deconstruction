@@ -8,7 +8,7 @@
 
 [English](README.md) · Nederlands
 
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#snel-beginnen) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#direct-ontleden-vanuit-je-eigen-zotero-bibliotheek) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#scripts-om-te-tellen-en-stijl-te-meten) [![Tests](https://img.shields.io/badge/Tests-41_Cases-brightgreen)](#controle-en-tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-Codex_%7C_Claude_Code-2ea44f)](#snel-beginnen) [![Zotero](https://img.shields.io/badge/Zotero-Local_Read--Only-cc2936)](#direct-ontleden-vanuit-je-eigen-zotero-bibliotheek) [![Python](https://img.shields.io/badge/Python-3.10%2B_Stdlib-3776ab)](#scripts-om-te-tellen-en-stijl-te-meten) [![Tests](https://img.shields.io/badge/Tests-42_Cases-brightgreen)](#controle-en-tests) [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
 *Dit is geen algemene pdf-samenvatter en geen pakket met standaardprompts. De skill leest papers rechtstreeks uit je eigen Zotero-bibliotheek of zoekt voorbeeldteksten uit je beoogde tijdschrift of congres. Daar maakt hij een werkwijze voor het schrijven van die je kunt terugzoeken, meten en hergebruiken, en die op je eigen materiaal steunt.*
 
@@ -111,7 +111,7 @@ python skills/paper-deconstruction/scripts/zotero_local.py --all
 
 ### 1. Voorbeeldteksten kiezen die bij je doel passen
 
-- **Sluit aan op waar je wilt publiceren**: voor een tijdschriftartikel bestudeer je tijdschriftartikelen, voor een congrespaper papers uit de officiële congresbundel, met dezelfde track, lengte en soort onderzoek. Standaard kijkt de skill naar de laatste 3 jaar, en naar 5 jaar als er te weinig is. Of een tekst geschikt is, hangt af van hoe helder de volledige tekst is, en niet alleen van het aantal citaties.
+- **Sluit aan op waar je wilt publiceren**: voor een tijdschriftartikel bestudeer je tijdschriftartikelen, voor een congrespaper papers uit de officiële congresbundel, met dezelfde track, lengte en soort onderzoek. Voor een scriptie bestudeer je afgeronde scripties van dezelfde opleiding of hetzelfde niveau. Standaard kijkt de skill naar de laatste 3 jaar, en naar 5 jaar als er te weinig is. Of een tekst geschikt is, hangt af van hoe helder de volledige tekst is, en niet alleen van het aantal citaties.
 - **Houd versies en inzendeisen uit elkaar**: preprints, geaccepteerde manuscripten en de opgemaakte versie van de uitgever worden apart gehouden. De officiële inzendeisen worden los genoteerd van wat er in gepubliceerde papers aan opmaak te zien is. Heb je al papers op het oog? Controleer dan de bron en begin meteen met ontleden.
 
 ### 2. Ontleden in vier lagen
@@ -334,8 +334,8 @@ python skills/paper-deconstruction/scripts/library.py search ./paper-materials/i
 
 ## Controle en tests
 
-- **41 geautomatiseerde tests van de scripts**:
-  - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**23 tests**): tellen van gemengde Chinese en Engelse tekst, onderliggende paragrafen niet dubbel tellen, weglaten wat niet bij de hoofdtekst hoort, meldingen bij foute records en kapotte links, beveiliging tegen het overschrijven van bronnen en harde links, zoeken op meerdere voorwaarden, en zoeken zonder resultaat.
+- **42 geautomatiseerde tests van de scripts**:
+  - [`test_library.py`](skills/paper-deconstruction/scripts/test_library.py) (**24 tests**): tellen van gemengde Chinese en Engelse tekst, onderliggende paragrafen niet dubbel tellen, weglaten wat niet bij de hoofdtekst hoort, meldingen bij foute records en kapotte links, beveiliging tegen het overschrijven van bronnen en harde links, zoeken op meerdere voorwaarden, en zoeken zonder resultaat.
   - [`test_linguistics.py`](skills/paper-deconstruction/scripts/test_linguistics.py) (**11 tests**): de 7 zinnen van StageReplay, `profile` en `compare` achter elkaar, beveiliging tegen overschrijven, LaTeX-commentaar verwijderen en binnen de hoofdmap blijven, de exacte grens tussen `TTR(<=200alpha)` en `MATTR(100)`, bewaking bij verschillende software, en terugval op alleen Python zonder `spaCy`.
   - [`test_zotero_local.py`](skills/paper-deconstruction/scripts/test_zotero_local.py) (**7 tests**): zoeken op titel, DOI en Zotero-link, collecties met subcollecties zonder dubbele items, collecties met dezelfde naam uit elkaar houden, opgeslagen en gekoppelde bijlagen vinden, en bijlagen met aanvullend materiaal herkennen.
 - **Proeven met echte papers**:
@@ -388,7 +388,7 @@ paper-deconstruction/
             ├── library.py                 # Meten, controleren, indexeren en zoeken (standaardbibliotheek)
             ├── linguistics.py             # Stijlmeting met corpuslinguïstiek (met terugval)
             ├── test_zotero_local.py       # 7 tests voor zoeken in Zotero en dubbele items
-            ├── test_library.py            # 23 tests voor de bibliotheek
+            ├── test_library.py            # 24 tests voor de bibliotheek
             └── test_linguistics.py        # 11 tests voor de stijlmeting en de beveiliging
 ```
 

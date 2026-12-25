@@ -227,6 +227,13 @@ class LibraryBehaviorTests(unittest.TestCase):
         self.assertEqual(library.search_index(index, query="sleep nonsense")["matched_count"], 0)
         self.assertEqual(library.search_index(index, query="sleep", direction="unknown")["results"], [])
 
+    def test_thesis_is_a_searchable_publication_type(self):
+        self.write_record(sample_record("thesis-one", venue_type="thesis"))
+        index, _ = library.build_index(self.root)
+        self.assertEqual(index["errors"], [])
+        result = library.search_index(index, query="sleep", venue_type="thesis")
+        self.assertEqual([paper["id"] for paper in result["papers"]], ["thesis-one"])
+
     def test_search_conditions_and_limits_are_literal(self):
         index, _ = library.build_index(self.root)
         self.assertEqual(library.search_index(index, query="可靠 背景")["matched_count"], 1)
