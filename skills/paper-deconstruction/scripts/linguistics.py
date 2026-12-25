@@ -303,6 +303,17 @@ def strip_latex(
     return "\n\n".join(paras)
 
 
+def _is_heading_line(text: str, start: int, end: int) -> bool:
+    """Reject contents entries and the last line of a wrapped sentence, such as "Appendix B."."""
+    line = text[start:end].strip()
+    if re.search(r"(?:\.[ \t]?){4,}", line):
+        return False
+    if line.startswith("#"):
+        return True
+    previous = text[:start].rpartition("\n")[0].rpartition("\n")[2].strip()
+    return len(previous.split()) < 4 or previous[-1] in ".!?:;。！？"
+
+
 def _trim_tail_sections(text: str) -> str:
     """Cut at a standalone back-matter heading, ignoring entries in an opening contents list."""
     contents = CONTENTS_HEADING_RE.search(text)
@@ -312,6 +323,8 @@ def _trim_tail_sections(text: str) -> str:
         + [(m.start(), m.end(), False) for m in AMBIGUOUS_TAIL_HEADING_RE.finditer(text)]
     )
     for start, end, end_of_body in headings:
+        if not _is_heading_line(text, start, end):
+            continue
         if contents and contents.start() < start:
             preceding = text[contents.end():start]
             if not re.search(r"(?m)^[^.!?。！？\r\n]{12,}[.!?。！？](?=[ \t\r\n]|$)", preceding):

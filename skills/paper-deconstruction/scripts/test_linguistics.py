@@ -112,6 +112,22 @@ class LinguisticsAnalyzerTests(unittest.TestCase):
                         self.assertNotIn("hoort niet bij de hoofdtekst", body)
                         self.assertIn("hoort niet bij de hoofdtekst", load_text(path, body_only=False))
 
+    def test_contents_entries_and_wrapped_references_do_not_cut(self) -> None:
+        document = (
+            "Voorwoord\nDit onderzoek is uitgevoerd tussen februari en juni.\n"
+            "Appendix A: Interview guide .......... 28\nBijlage B - Codeboek . . . . . . 31\n\n"
+            "Inleiding\nDe volledige lijst met vragen is te vinden in\nBijlage B.\n"
+            "The scores of all respondents are listed in\nAppendix C.\n"
+            "Conclusie\nDe laatste zin van de hoofdtekst blijft staan.\n12\n"
+            "Bijlage A\nDeze regel hoort niet bij de hoofdtekst.\n"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "scriptie.txt"
+            path.write_text(document, encoding="utf-8")
+            body = load_text(path)
+        self.assertIn("laatste zin van de hoofdtekst", body)
+        self.assertNotIn("hoort niet bij de hoofdtekst", body)
+
     def test_dutch_appendix_mention_in_a_sentence_does_not_cut(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "scriptie.txt"
