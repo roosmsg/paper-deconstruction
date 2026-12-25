@@ -1,28 +1,28 @@
-# 从 Zotero 本地 PDF 拆解
+# Deconstruct from local PDFs in Zotero
 
-## 确定拆解范围
+## Determine the scope of the deconstruction
 
-用户可以说「用 `$paper-deconstruction` 读取我的 Zotero 论文库，拆解『多智能体/医疗』集合中的论文」，也可以指定论文名称。要求拆解论文而未限定集合或论文时，默认处理所有本地 Zotero 库中的论文，集合范围包含子集合。一个条目同时出现在多个集合时只处理一次。同名集合可用层级路径或 Zotero 集合链接区分。若集合名和另一个集合的层级路径都匹配，脚本返回 `multiple_collections`。列出候选名称、路径和链接，请用户选定后用链接继续。
+The user can say "Use `$paper-deconstruction` to read my Zotero library and deconstruct the papers in the collection 'multi-agent/healthcare'", or can name a paper. If the user asks to deconstruct papers without limiting the request to a collection or paper, process the papers in all local Zotero libraries by default. The scope of a collection includes its subcollections. Process an item only once if it appears in several collections. Collections with the same name can be told apart by their hierarchical path or their Zotero collection link. If a selector matches both the name of one collection and the hierarchical path of another, the script returns `multiple_collections`. List the candidate names, paths and links, ask the user to choose one, and continue with its link.
 
-用 Python 3.10 或更新版本运行。论文选择器支持完整或部分题名、DOI、条目或附件的八位 key，以及 `zotero://select/…`、`zotero://open-pdf/…` 链接。题名优先匹配完整名称。若单篇请求匹配多个条目，用 DOI 或条目链接确认。
+Run the script with Python 3.10 or later. The paper selector supports a full or partial title, a DOI, the eight-character key of an item or attachment, and `zotero://select/…` and `zotero://open-pdf/…` links. For titles, a match on the full name takes priority. If a request for a single paper matches several items, confirm the right one with the DOI or item link.
 
 ```bash
-python SKILL_DIR/scripts/zotero_local.py "论文题名或 DOI"
-python SKILL_DIR/scripts/zotero_local.py --collection "多智能体/医疗"
+python SKILL_DIR/scripts/zotero_local.py "paper title or DOI"
+python SKILL_DIR/scripts/zotero_local.py --collection "multi-agent/healthcare"
 python SKILL_DIR/scripts/zotero_local.py --all
 ```
 
-默认检查用户主目录下的 `Zotero`。自定义位置在 Zotero **设置 → 高级 → 文件和文件夹**中查看，把包含 `zotero.sqlite` 的目录传给 `--data-dir`。已存储附件从 Zotero 的 `storage` 子目录定位，链接附件如果使用相对路径，则把 Zotero 中设置的链接附件基目录传给 `--attachment-base-dir`。脚本使用 Python 标准库，以只读方式查询数据库，无需开启 Zotero 本地 API。 [Zotero 数据目录](https://www.zotero.org/support/zotero_data) · [SQLite 只读访问](https://www.zotero.org/support/dev/client_coding/direct_sqlite_database_access)
+By default the script checks `Zotero` in the user's home directory. Find a custom location in Zotero under **Settings → Advanced → Files and Folders**, and pass the directory that contains `zotero.sqlite` to `--data-dir`. Stored attachments are located in the `storage` subdirectory of Zotero. If linked attachments use relative paths, pass the linked attachment base directory set in Zotero to `--attachment-base-dir`. The script uses the Python standard library and queries the database read-only. The Zotero local API does not have to be enabled. [Zotero data directory](https://www.zotero.org/support/zotero_data) · [SQLite read-only access](https://www.zotero.org/support/dev/client_coding/direct_sqlite_database_access)
 
-## 确认正文 PDF
+## Confirm the main-text PDF
 
-1. 清单的 `pdfs` 包含附件名称、磁盘状态和角色。先排除 Zotero 附件标签已明确标为补充材料的 `role: supplement`。文件名看起来像补充材料时，只设置 `supplement_filename_hint`，附件仍需核对前几页。指定附件链接时仅核对指定附件。
-2. 即使只剩一个候选，也要看 PDF 前几页与章节起始位置。用题名、作者或 DOI 对照 Zotero 条目，并确认文件有独立论文的正文结构或连续论证。只匹配题名不足以确定，因为补充材料也常沿用论文题名。遇到补充材料、Supporting Information 或独立附录的标题，或内容只由补充方法、图表和附录组成时，跳过。文本抽取看不清时，用本地渲染或 OCR 核对。仍无法确认时，标为待核对。
-3. 如果多份候选都是同一论文的正文，按用户指定版本处理。用户未指定时，优先正式出版版，其次录用作者稿，再次预印本。版次或正文身份仍有歧义时，列出候选与原因。批量任务继续处理其他可以确认的论文。
-4. `missing_file` 表示正文候选在磁盘上缺失，`supplement_only` 表示只有已识别的补充附件，`no_pdf` 表示无 PDF。记录缺失或待核对的原因。链接附件需要基目录时用 `--attachment-base-dir`。数据库被锁定时，可以在 Zotero 中打开 PDF 并提供文件路径，或关闭 Zotero 后重试。
+1. `pdfs` in the list contains the attachment name, the status on disk and the role. First exclude attachments with `role: supplement`, whose Zotero attachment label explicitly marks them as supplementary material. If only the file name looks like supplementary material, the script sets just `supplement_filename_hint`, and you still need to check the first pages of the attachment. If an attachment link was specified, check only that attachment.
+2. Even if only one candidate is left, look at the first pages of the PDF and at where the sections start. Compare the title, authors or DOI with the Zotero item, and confirm that the file has the main-text structure or the continuous argument of a paper in its own right. A matching title alone is not enough, because supplementary material often carries the title of the paper too. Skip the file if it has the heading of supplementary material, Supporting Information or a separate appendix, or if its content consists only of supplementary methods, figures and tables, and appendices. If the extracted text is unclear, check with local rendering or OCR. If it still cannot be confirmed, mark it as to be checked.
+3. If several candidates are all the main text of the same paper, use the version the user specified. If the user did not specify one, prefer the officially published version, then the accepted author manuscript, then the preprint. If the version or the identity of the main text remains ambiguous, list the candidates and the reasons. In a batch task, continue with the other papers that can be confirmed.
+4. `missing_file` means that the main-text candidate is missing on disk, `supplement_only` means that there are only attachments identified as supplementary, and `no_pdf` means that there is no PDF. Record why a paper is missing or has to be checked. If linked attachments need a base directory, use `--attachment-base-dir`. If the database is locked, open the PDF in Zotero and provide its file path, or close Zotero and try again.
 
-## 接入四层拆解
+## Connect to the four-layer deconstruction
 
-1. 核对正文 PDF 后使用本地 PDF 解析工具，保留实际页码、原始版面和正文图表位置。按实际标题及版面标出参考文献、附录和补充材料边界。篇幅和语言统计优先使用已核对正文标记的 `record.json`。如用原 PDF 直接生成语言画像，先核对提取文本中的边界。需要 OCR 时用本地 OCR。用户另行指定在线解析服务时，才把 PDF 交给该服务。
-2. 按 Skill 的结构、逻辑、语言、细节流程拆解。在素材库的 `source.notes` 中记录 Zotero 条目与附件链接、PDF 版次及已核对范围。入库时复用相同论文和版本的既有记录。需保存原件时，按素材库惯例复制到 `source/`，保留 Zotero 原件。
-3. 取得或解析的正文不完整时，在 `source.coverage` 标为 `partial`。记录正式发表信息与本地文件版本的差异，方便按页复核。全库或集合任务用清单逐篇处理，清单过大时把 JSON 保存到工作目录分批读取，保留完整任务范围。交付时汇总已拆解、缺失正文和待核对的论文。
+1. After checking the main-text PDF, use a local PDF parsing tool and keep the actual page numbers, the original layout and the positions of figures and tables in the main text. Mark the boundaries of the references, appendices and supplementary material according to the actual headings and layout. For length and language statistics, preferably use a `record.json` with checked main-text marks. If you generate a language profile directly from the original PDF, first check the boundaries in the extracted text. If OCR is needed, use local OCR. Hand the PDF to an online parsing service only if the user separately specifies that service.
+2. Deconstruct according to the structure, logic, language and details steps of the Skill. In `source.notes` of the asset library, record the links to the Zotero item and attachment, the version of the PDF and the scope that was checked. When saving to the library, reuse the existing record of the same paper and version. If the original file has to be kept, copy it to `source/` as is usual in the asset library, and keep the original in Zotero.
+3. If the main text obtained or parsed is incomplete, mark it as `partial` in `source.coverage`. Record the differences between the official publication details and the version of the local file, so that they can be checked page by page. For tasks on a whole library or collection, use the list to process the papers one by one. If the list is too large, save the JSON to the working directory and read it in batches, but keep the full scope of the task. On delivery, summarize which papers were deconstructed, which lack a main text and which still have to be checked.

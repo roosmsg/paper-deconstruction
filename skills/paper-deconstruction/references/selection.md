@@ -1,42 +1,42 @@
-# 根据投稿目标选范文
+# Selecting exemplars by submission target
 
-## 确定选择条件
+## Establish the selection conditions
 
-从当前请求、已有研究材料和已有库中提取研究问题与子方向、刊会及赛道、正式发表年份或区间、文章类型、方法与证据形式、写作语言和想借鉴的章节。用一两句话说明本次选文范围，区分必须满足的条件和排序偏好。不要重复询问已知信息。
+Take from the current request, the available research material and the existing library: the research question and subfield, the venue and track, the year or period of formal publication, the article type, the method and form of evidence, the writing language, and the sections the user wants to learn from. Describe the scope of this selection in one or two sentences, and separate the conditions that must be met from the preferences used for ranking. Do not ask again for information you already have.
 
-用户指定了论文时不强制再找多篇；先核对发表渠道、日期、版本和方向，说明它适合借鉴哪些部分。用户尚无明确目标时，可以整理候选与选择依据，但不替用户认定投稿去向。缺失信息会实质改变范文选择时提出简短问题，并继续检查现有材料。
+When the user has specified a paper, do not insist on finding more. First check the publication channel, date, version and direction, and explain which parts are suitable to learn from. When the user has no clear target yet, you can list candidates and the basis for selection, but do not decide for the user where to submit. When missing information would materially change the choice of exemplars, ask a short question and keep checking the available material.
 
-## 选择顺序
+## Order of selection
 
-1. **匹配发表类型。** 拟投期刊就找期刊论文；拟投会议就找正式会议论文。进一步匹配 article type、会议 track/长短论文，以及实证、理论、方法、综述等研究类型。预印本或作者稿可以用于辅助理解，但应标明其正式发表信息；不能把尚无正式发表的预印本当作目标刊会排版范文。
-2. **优先使用用户指定年份或区间。** 未指定时从任务执行日期向前查近三年，不足可扩展至五年。日期口径与用户指定的刊会届次或出版年份一致。只有年份时说明日期精度，边界论文不伪装为已核实到日。记录正式出版和 online-first 日期的差异；旧论文如有借鉴价值，另列理由。
-3. **匹配研究方向与证据形式。** 不只搜索同一个名词；比较研究问题、对象、方法、实验/调查设计、数据形式和成果呈现。主题相近而研究类型不同的论文仍可用于局部参考，应说明范围。
-4. **优先目标级别上的清晰规范范文。** “中上等”通过全文的结构清晰、段落分工明确、论证连贯、图表易读来判断。不能只以影响因子、声望、引用数或下载量替代这些判断，也不自动把所有任务引向头部刊会。
-5. **确认全文可用。** 元数据和摘要适合发现候选；最终选择需检查全文质量和可借鉴程度。全文无法获取的候选可以保留在候选表中，但不能宣称已完成四层拆解。
+1. **Match the publication type.** For a planned journal submission, look for journal articles. For a planned conference submission, look for formal conference papers. Then match the article type, the conference track, long or short paper, and the type of research, such as empirical, theoretical, methodological or review. Preprints and author manuscripts can be used to support understanding, but state their formal publication information. Do not treat a preprint that has not been formally published as a layout exemplar for the target venue.
+2. **Give priority to the year or period the user specified.** When none is specified, look back three years from the date of the task, and extend to five years when there are too few. Use dates in the same sense as the conference edition or publication year the user specified. When only the year is known, state the precision of the date, and do not present a borderline paper as if its date had been verified to the day. Record the difference between the formal publication date and the online-first date. If an older paper is worth learning from, list the reason separately.
+3. **Match the research direction and the form of evidence.** Do not search only for the same term. Compare the research question, object, method, design of the experiment or survey, form of the data and presentation of the results. A paper on a similar topic but with a different type of research can still serve as a partial reference. State the scope.
+4. **Prefer clear and well-formed exemplars at the target level.** Judge "above average" by the full text: a clear structure, a clear division of work between paragraphs, a coherent argument, and figures and tables that are easy to read. Do not let impact factor, reputation, citation counts or downloads alone replace these judgments, and do not automatically steer every task toward top venues.
+5. **Confirm that the full text is available.** Metadata and abstracts are suitable for discovering candidates. For the final selection, check the quality of the full text and how much can be learned from it. A candidate whose full text cannot be obtained can stay in the candidate table, but do not claim that its four-layer deconstruction is complete.
 
-目标期刊官网存在 Most Read/Most Cited 时从中发现候选，继续筛选近三至五年、文章类型及方向。没有该栏目时查看近期卷期、专题或官网检索。正式会议通过官方论文集、录用列表和对应 track 查找；不要把 workshop 或 Findings 自动当作主会文章。
+When the website of the target journal has a Most Read/Most Cited section, discover candidates there and then filter by the last three to five years, article type and direction. When there is no such section, look at recent volumes and issues, special issues or the search function of the website. Find formal conference papers through the official proceedings, the list of accepted papers and the corresponding track. Do not automatically treat workshop or Findings papers as main conference papers.
 
-## 检索与验证
+## Search and verification
 
-- 用户指定从 Zotero 取得范文时，按 [Zotero 本地 PDF](zotero.md) 选择指定论文或集合。要求拆解 Zotero 且未限定范围时，沿用全库范围。先核对正文文件及版本，再判断适合借鉴的部分。
-- 先查目标刊会官网、正式论文集；已有文献搜索工具可用于补充发现、DOI 和元数据核对。互联网操作使用当前已安装的路由技能，不假定某个 API、账户或下载器必定可用。
-- 查询组合包括：研究主题及同义词、方法或数据形式、刊会名称、年份和 article type。先少量检索，检查匹配度后调整；无需一次下载大量无关论文。
-- 实际打开正式记录，核对标题、作者、年、刊会、文章类型、DOI/论文集编号、版本和全文链接；引用量需要记录指标来源及日期，不能混用不同数据库。
-- 官方投稿要求另存 URL 与核查日期。已发表论文的页数、栏数、图题位置可能来自出版制作，不自动等于初投要求。
-- 使用已授权的公开或机构访问。遇到无法获取的来源，尝试作者公开稿或用户已有文件，并说明版本；仍缺全文时保存候选和缺失范围，继续处理可用论文。
+- When the user specifies Zotero as the source of the exemplars, follow [Local PDFs in Zotero](zotero.md) to select the specified paper or collection. When the user asks to deconstruct Zotero without limiting the scope, the whole library remains the scope. First check the main-text file and its version, then judge which parts are suitable to learn from.
+- First check the official website of the target venue and the formal proceedings. Existing literature search tools can be used to discover more papers and to check the DOI and metadata. For internet work, use the routing Skill that is currently installed. Do not assume that a particular API, account or downloader is available.
+- Combine in the queries: the research topic and its synonyms, the method or form of data, the name of the venue, the year and the article type. Start with a small search, check how well the results match, then adjust. There is no need to download many unrelated papers at once.
+- Open the formal record itself and check the title, authors, year, venue, article type, DOI or proceedings number, version and full-text link. For citation counts, record the source of the metric and the date. Do not mix different databases.
+- Save the URL and the date checked of the official submission requirements separately. The number of pages, the number of columns and the position of captions in a published paper may come from the publisher's production and are not automatically the requirements for the first submission.
+- Use public or institutional access that is authorized. When a source cannot be obtained, try the author's public manuscript or a file the user already has, and state the version. When the full text is still missing, save the candidate and what is missing, and continue with the papers that are available.
 
-通常用少量互补范文开始，例如结构/逻辑一篇、方法/数据呈现一篇、图表一篇。数量按用户需求。符合硬条件的全文不足时，先交付已核实的部分，把可放宽的条件和邻近范文另列并说明差异。只有用户授权放宽时，才将范围外论文作为正式样本纳入指南。
+Usually start with a small number of exemplars that complement each other, for example one for structure and logic, one for the presentation of methods and data, and one for figures and tables. The number depends on what the user needs. When there are not enough full texts that meet the hard conditions, first deliver the part that has been verified, then list separately the conditions that could be relaxed and the neighboring exemplars, and explain the differences. Include papers outside the scope in the guide as formal samples only when the user has authorized relaxing the conditions.
 
-## 输出与保存
+## Output and saving
 
-候选表包括：
+The candidate table contains:
 
-| 论文与正式链接 | 刊会/文章类型 | 日期与版本 | 方向、方法匹配 | 全文状态 | 适合借鉴的部分 | 选择/保留/排除理由 |
+| Paper and formal link | Venue / article type | Date and version | Match in direction and method | Full-text status | Parts suitable to learn from | Reason to select / keep / exclude |
 |---|---|---|---|---|---|---|
-| 实际核实的条目 | 实际发表渠道 | 标明日期精度 | 具体相似点与差异 | 完整/部分/未取得 | 结构、逻辑、语言或细节 | 以原文为依据 |
+| Entry that was actually verified | Actual publication channel | State the precision of the date | Specific similarities and differences | Complete / partial / not obtained | Structure, logic, language or details | Based on the original |
 
-为选中的论文保留原始 PDF 或官方结构化全文、可读正文和出版页面来源。检查正文末尾、参考文献及附录是否被下载或工具输出截断。保存路径与记录字段见 [library.md](library.md)。
+For the selected papers, keep the original PDF or the official structured full text, the readable main text and the source of the publication page. Check whether the end of the main text, the references or the appendices were cut off by the download or by tool output. For the save paths and record fields, see [library.md](library.md).
 
-选择理由写入 `paper.selection_reason`，正式发表信息写入 `paper`，版本写入 `paper.version`，取得范围写入 `source.coverage` 与 `source.notes`。正式投稿要求写入 `venue_requirements`；无法访问官方要求时标明未核查，不能以范文观察代替。
+Write the reason for selection to `paper.selection_reason`, the formal publication information to `paper`, the version to `paper.version`, and the scope that was obtained to `source.coverage` and `source.notes`. Write the formal submission requirements to `venue_requirements`. When the official requirements cannot be accessed, mark them as not checked. Do not put observations from exemplars in their place.
 
-进入结构层前说明本次拆解的正文范围及版本。多篇范文的观察保持可分别回查，之后再比较共同做法和差异。
+Before you move on to the structure layer, state the scope of the main text and the version for this deconstruction. Keep the observations of several exemplars traceable to each paper, and compare shared practices and differences afterwards.

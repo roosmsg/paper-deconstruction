@@ -1,77 +1,77 @@
 ---
 name: paper-deconstruction
-description: 从本地 Zotero 按论文名称、分类集合或全库拆解论文正文，也可按刊会、专业、年份和文章类型寻找范文。分析结构、句间与段间逻辑、语言风格和版面细节，支持讲解、素材入库、多篇比较和生成独立写作 Skill。普通内容摘要、全文翻译或审稿任务不单独触发。
+description: 'Deconstruct the main text of papers from the local Zotero library, by paper title, by collection or for the whole library, or find exemplars by venue, field, year and article type. Analyzes structure, logic between sentences and between paragraphs, language style and layout details. Supports explanation, saving assets to a library, comparing several papers and generating a standalone writing Skill. Use for requests such as "ontleed dit artikel", "ontleed de artikelen in deze Zotero-collectie", "zoek voorbeeldteksten voor dit tijdschrift", "maak een schrijfgids van deze voorbeelden", "deconstruct this paper", "find exemplars for this venue" or "turn these papers into a writing Skill". An ordinary content summary, a full-text translation or a manuscript review does not trigger this Skill on its own.'
 ---
 
-# 论文拆解与写作素材库
+# Paper deconstruction and writing asset library
 
-以用户的研究材料和投稿目标为依据，学习范文如何组织与表达研究。主流程为：**选范文 → 取得全文与原始版面 → 结构 → 逻辑 → 语言 → 细节 → 讲解与素材入库 → 按写作需求检索**。
+Work from the user's research material and submission target to learn how exemplars organize and express research. The main workflow is: **select exemplars → obtain the full text and original layout → structure → logic → language → details → explain and save assets to the library → retrieve by writing need**.
 
-## 任务入口
+## Entry points
 
-- 用户给出题目、方向或投稿目标：先选范文，再拆解。用户给出特定论文：确认其与目标的匹配度，直接检查原文。
-- 用户要求读取 Zotero 并拆解时，按 [zotero.md](references/zotero.md) 处理指定论文或分类集合及其子集合。未限定范围时处理全库。每篇先确认正文 PDF，排除独立补充材料，再进入四层拆解。
-- 默认完整四层拆解、中文讲解与本地素材入库；用户指定分析范围、语言、交付形式或只讲解不入库时遵从其选择。
-- 从当前请求和已有材料提取用户关心的刊会及赛道、专业及子方向、年份、文章类型、正文语言和目标章节。区分指定的筛选条件与可调整的偏好。缺失信息只有会改变选文或指南时才询问，同时继续检查已有材料。
-- 已有素材库时先检索相关记录，避免重复解析。区分同一论文的预印本、录用稿和正式出版版本，说明使用的是哪一版。
-- 用户要形成自己的写作方法、按目标刊会指导起草，或比较一组范文的写法时，按 [writing-guide.md](references/writing-guide.md) 汇总为可直接用于当前写作的指南。指南交付后可询问一次是否创建独立写作 Skill；用户已选择时直接遵从。
-- 单独索取句式、表格范例、章节安排或库内检索时，只读取相应参考文件，保留来源，不补做无关分析。
+- The user gives a topic, direction or submission target: select exemplars first, then deconstruct. The user gives a specific paper: confirm how well it matches the target and check the original directly.
+- When the user asks you to read Zotero and deconstruct, follow [zotero.md](references/zotero.md) to process the specified paper, or the collection and its subcollections. When no scope is given, process the whole library. For each paper, first confirm the PDF of the main text and exclude separate supplementary material, then start the four-layer deconstruction.
+- By default, do the complete four-layer deconstruction, explain it and save the assets to the local library. Explain in the language the user writes in, quote the exemplar in its own language. When the user specifies the scope of analysis, the language or the form of delivery, or wants an explanation without saving to the library, follow that choice.
+- Take from the current request and the available material which venue and track, field and subfield, years, article type, main-text language and target sections matter to the user. Separate the filter conditions the user specified from preferences that can be adjusted. Ask about missing information only when it would change the selection or the guide, and keep checking the available material in the meantime.
+- When an asset library already exists, search it for related records first, to avoid parsing the same paper again. Distinguish the preprint, the accepted manuscript and the formally published version of the same paper, and state which version you use.
+- When the user wants to form their own writing method, wants guidance on drafting for a target venue, or wants to compare how a set of exemplars is written, follow [writing-guide.md](references/writing-guide.md) and bring the findings together in a guide that can be used directly for the current writing. After delivering the guide, you may ask once whether to create a standalone writing Skill. If the user has already chosen, follow that choice.
+- When the user asks only for sentence patterns, table examples, a section plan or a search in the library, read only the relevant reference file, keep the sources, and do not add unrelated analysis.
 
-## 按阶段读取
+## Reading by stage
 
-| 阶段 | 需要的参考 | 实际成果 |
+| Stage | References needed | Actual output |
 |---|---|---|
-| 选择与取得范文 | [selection.md](references/selection.md) | 候选表、选择理由、全文与出版信息 |
-| 拆结构 | [structure.md](references/structure.md) | 标题树、段落数、篇幅比例、图文分布 |
-| 拆逻辑 | [logic.md](references/logic.md) | 逐段功能、删除后的损失、段间关系、关键句间衔接与全文论证线 |
-| 拆语言 | [language.md](references/language.md)、[linguistics.md](references/linguistics.md)（可选量化） | 四类功能句式、语言风格、语料库语言学定量画像、原文依据和使用条件 |
-| 拆细节 | [details.md](references/details.md) | 原表原图、图表安排、引用嵌入、排版观察 |
-| 讲解、入库与辅助撰写 | [library.md](references/library.md) | 可对照的讲解、record.json、可检索素材与复用说明 |
-| 定制写作指南与可选 Skill | [writing-guide.md](references/writing-guide.md) | 适用范围、分节写法、来源与条件，以及经用户选择创建的独立写作 Skill |
+| Select and obtain exemplars | [selection.md](references/selection.md) | Candidate table, reasons for selection, full text and publication information |
+| Deconstruct structure | [structure.md](references/structure.md) | Heading tree, paragraph counts, length ratios, distribution of figures and tables |
+| Deconstruct logic | [logic.md](references/logic.md) | Function of each paragraph, omission loss, relations between paragraphs, links between key sentences and the argument line of the full text |
+| Deconstruct language | [language.md](references/language.md), [linguistics.md](references/linguistics.md) (optional quantification) | Sentence patterns in four functional categories, language style, quantitative corpus-linguistic profile, evidence from the original and conditions of use |
+| Deconstruct details | [details.md](references/details.md) | Original tables and figures, arrangement of figures and tables, citation embedding, layout observations |
+| Explain, save to the library and support drafting | [library.md](references/library.md) | Explanation that can be read next to the original, record.json, searchable assets and notes on reuse |
+| Custom writing guide and optional Skill | [writing-guide.md](references/writing-guide.md) | Scope of application, how to write each section, sources and conditions, and a standalone writing Skill if the user chooses to create one |
 
-完整拆解按上述顺序执行。第一遍结构分析只识别标题、段落边界和版面块，不提前将正文意思或段落功能当作结构发现；功能标签在逻辑层完成后可以回填骨架图。
+Carry out a complete deconstruction in the order above. In the first pass of the structure analysis, identify only headings, paragraph boundaries and layout blocks. Do not present the meaning of the main text or the function of paragraphs as structural findings at that point. Function labels can be added to the skeleton map once the logic layer is complete.
 
-## 工具与原文处理
+## Tools and handling of the original
 
-1. 检索和下载优先使用当前可用的文献工具及官方刊会来源。需要访问互联网时遵循已安装的互联网访问技能路由。适合的已有能力包括文献检索、合法全文下载、arXiv、MinerU、PDF 工具；按实际返回内容验收，不假定工具已安装或能取到所有全文。
-2. 正式出版社 HTML/结构化 XML 可用于获取段落和引用。PDF 优先复用能返回完整正文、页号、结构及图片的解析器；现有解析结果足够时不同时安装多套解析器。Docling 可补充结构和图表导出；GROBID 可在确有需要时补引文与段落结构。
-3. 同时保存可读正文和原始版面。Markdown/HTML 用于阅读，原 PDF、原页和完整图表裁剪用于排版观察。只有纯文本时不猜测字体、栏数、小数位或图表位置。
-4. 读完任务范围内正文；检查分页、截断提示、末尾与参考文献位置，继续取回遗漏内容。摘要、检索片段和问答证据块不足以代表全文。附录与补充材料按用途另行阅读与统计。
-5. 将抽取的行和块核对为逻辑段落，尤其检查双栏阅读顺序、跨页续段、列表、公式和题注。为章节、段落及素材分配可读局部编号，保存原文定位；没有可靠页码或坐标时填空并使用章节及文本定位，不编造页号。
-6. 图表直接从原始文档保存完整原件、题注和表注。不得用生成图像重绘原表作为原件，也不以 CSV 或模型描述替代原表视觉样例。
+1. For searching and downloading, prefer the literature tools currently available and official venue sources. When internet access is needed, follow the routing of the installed internet access Skill. Suitable existing capabilities include literature search, lawful full-text download, arXiv, MinerU and PDF tools. Judge them by the content they actually return. Do not assume that a tool is installed or that it can obtain every full text.
+2. Official publisher HTML or structured XML can be used to obtain paragraphs and citations. For PDFs, prefer to reuse a parser that returns the complete main text, page numbers, structure and images. When the existing parsing result is sufficient, do not install several parsers side by side. Docling can add structure and the export of figures and tables. GROBID can add citation and paragraph structure when that is really needed.
+3. Save both the readable main text and the original layout. Use Markdown/HTML for reading, and the original PDF, original pages and complete crops of figures and tables for layout observations. When only plain text is available, do not guess fonts, number of columns, decimal places or the position of figures and tables.
+4. Read all main text within the scope of the task. Check page breaks, truncation notices, the end of the text and the position of the references, and go back for anything that was left out. Abstracts, search snippets and evidence blocks from question answering do not stand in for the full text. Read and count appendices and supplementary material separately, according to their purpose.
+5. Check the extracted lines and blocks and turn them into logical paragraphs. Check in particular the reading order of two-column text, paragraphs that continue on the next page, lists, formulas and captions. Assign readable local ids to sections, paragraphs and assets, and save their location in the original. When there is no reliable page number or coordinate, leave it empty and use the section and a text location. Do not invent page numbers.
+6. Save figures and tables directly from the original document as complete originals, with captions and table notes. Do not present a table redrawn with a generated image as the original, and do not replace the visual example of the original table with a CSV or a model description.
 
-有缺失时给出已完成部分和缺失范围，仍可保存 partial 记录。不能从模型记忆补原文、段落数、统计数据或图表；不能将 partial 记录称为完整拆解。
+When something is missing, deliver the part that is complete and state what is missing. You can still save a partial record. Do not fill in original text, paragraph counts, statistics, figures or tables from model memory. Do not call a partial record a complete deconstruction.
 
-## 分析与复用规则
+## Rules for analysis and reuse
 
-- 按用户指定条件选文。未指定时间时优先近三年，不足可扩展至五年。Most Read/Most Cited 只是发现入口，候选仍须核对全文。
-- 篇幅比例注明正文分母、排除项和字/词口径；原文观察与目标投稿规定分别记录。用户提供的示例比例、段数、统计符号和句子均非通用要求。
-- 每个分析范围内的正文段落应有主功能与删除后的损失，允许辅助功能。段间关系必须解释它如何推动论证，不能只列标签。
-- 语言素材分为引入、陈述发现、转折让步、收尾四类，并可按用途细分。带出处的短原文用于说明；写作模板重新抽象功能结构。不能靠只换变量、系数或对象名称照搬原文独特表达。
-- 为可复用元素记录适用条件。有关显著性、预测、因果、机制和局限的措辞只能用于用户证据支持的场景。
-- 区分原文观察、分析推断和复用建议。多篇范文的共同做法和差异分别总结，不把单篇经验宣布为刊会规则。
-- 辅助撰写先明确用户自己的研究问题、结果和论点，再检索结构、段落任务、句式或图表样例。输出新组织的文本并说明采用了哪些素材，事实与引文依据回到相应研究材料。
+- Select papers by the conditions the user specifies. When no period is specified, prefer the last three years, and extend to five years when there are too few. Most Read/Most Cited is only a way to discover papers. Candidates must still be checked against the full text.
+- For length ratios, state the main-text denominator, the exclusions and the counting unit (characters or words). Record observations from the original and the requirements for the target submission separately. Example ratios, paragraph counts, statistical symbols and sentences supplied by the user are not general requirements.
+- Every main-text paragraph within the scope of analysis should have a main function and an omission loss. Supporting functions are allowed. A relation between paragraphs must explain how it moves the argument forward. Do not list labels only.
+- Divide language assets into four categories: introducing, reporting findings, contrast and concession, and closing. You can subdivide them by use. Use short original passages with their source for explanation. For writing templates, abstract the functional structure anew. Do not copy distinctive wording from the original by changing only variables, coefficients or object names.
+- Record the conditions of use for reusable elements. Wording about significance, prediction, causality, mechanisms and limitations can be used only where the user's evidence supports it.
+- Distinguish observations from the original, inferences from the analysis and suggestions for reuse. Summarize the shared practices and the differences of several exemplars separately. Do not declare what one paper does to be a rule of the venue.
+- When supporting drafting, first establish the user's own research question, results and claims, then search for structures, paragraph tasks, sentence patterns or examples of figures and tables. Deliver newly organized text and state which assets were used. Take facts and the basis for citations from the corresponding research material.
 
-## 本地执行
+## Running locally
 
-素材库目录、记录字段和输出见 [library.md](references/library.md)。英文语言画像的依赖、输入和指标见 [linguistics.md](references/linguistics.md)。将下方 `SKILL_DIR` 替换为本技能目录，`LIBRARY` 替换为本次用户指定或项目内的素材库。
+For the asset library directories, record fields and output, see [library.md](references/library.md). For the dependencies, input and indicators of the language profile for English texts, see [linguistics.md](references/linguistics.md). In the commands below, replace `SKILL_DIR` with the directory of this Skill, and `LIBRARY` with the asset library that the user specified for this task or that is in the project.
 
 ```text
 python SKILL_DIR/scripts/library.py measure LIBRARY/papers/PAPER_ID/record.json --output LIBRARY/papers/PAPER_ID/measurements.json
 python SKILL_DIR/scripts/library.py index LIBRARY --output LIBRARY/index.json
-python SKILL_DIR/scripts/library.py search LIBRARY/index.json --query "研究缺口" --kind logic --venue-type conference
+python SKILL_DIR/scripts/library.py search LIBRARY/index.json --query "research gap" --kind logic --venue-type conference
 python SKILL_DIR/scripts/linguistics.py profile PAPER_1.pdf PAPER_2.tex --output work/corpus_profile.json
 python SKILL_DIR/scripts/linguistics.py compare DRAFT.tex --baseline work/corpus_profile.json --top 12
 ```
 
-素材库脚本根据已核对的段落记录统计。索引使用普通文件，按关键词和元数据检索。语言画像提供量化观察，解释结果时回到原文核对。
+The asset library script calculates its statistics from the paragraph records that have been checked. The index is an ordinary file and is searched by keyword and metadata. The language profile provides quantitative observations. Go back to the original to check them when you interpret the results.
 
-## 交付
+## Delivery
 
-完整任务交付：候选与选择理由、四层拆解及骨架/逻辑图、关键原图表、面向写作的讲解、素材库位置及检索示例。用户可以在原文与讲解间对照，并回查每条入库素材的出处和使用条件。
+A complete task delivers: the candidates and the reasons for selection, the four-layer deconstruction with the skeleton map and logic map, the key original figures and tables, an explanation aimed at writing, the location of the asset library and search examples. The user can compare the original with the explanation, and can trace the source and the conditions of use of every asset saved to the library.
 
-中间文件放任务工作区的 work/。用户成果放其指定目录或项目的 outputs/；长期库沿用用户指定位置。新库没有指定位置时可建在当前项目的 outputs/paper-materials/ 并说明位置，不写到未经指定的个人主目录。默认只存本地，不新增公开分享或发布动作。
+Put intermediate files in work/ in the task workspace. Put results for the user in the directory they specified or in the project's outputs/. A long-term library stays in the location the user specified. When no location is specified for a new library, you can create it in outputs/paper-materials/ in the current project and state the location. Do not write to the user's home directory unless the user specified it. By default, save locally only and do not add any public sharing or publishing step.
 
-## 参考工程的定位
+## Role of the reference projects
 
-本技能的方法以用户四层流程为主。[Docling](https://github.com/docling-project/docling) 与 [MinerU](https://github.com/opendatalab/MinerU) 用于解析思路，[GROBID](https://github.com/grobidOrg/grobid) 用于引文结构，[PaperQA2](https://github.com/Future-House/paper-qa) 用于来源关联，[venue-templates](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/venue-templates) 用于投稿目标适配，[PaperForge](https://github.com/FeijiangHan/PaperForge) 用于论证解释。它们不是必须安装的依赖；本技能不复制其完整流程，也不自动引入 hash、冻结 contract、baseline、gate 或逐条人工审批。
+The method of this Skill is based mainly on the user's four-layer workflow. [Docling](https://github.com/docling-project/docling) and [MinerU](https://github.com/opendatalab/MinerU) serve as ideas for parsing, [GROBID](https://github.com/grobidOrg/grobid) for citation structure, [PaperQA2](https://github.com/Future-House/paper-qa) for linking to sources, [venue-templates](https://github.com/K-Dense-AI/scientific-agent-skills/tree/main/skills/venue-templates) for adapting to the submission target, and [PaperForge](https://github.com/FeijiangHan/PaperForge) for explaining arguments. They are not dependencies that must be installed. This Skill does not copy their complete workflows, and does not automatically introduce hashes, frozen contracts, baselines, gates or item-by-item manual approval.

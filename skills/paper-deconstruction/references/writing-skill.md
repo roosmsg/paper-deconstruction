@@ -1,50 +1,50 @@
-# 从专属指南生成写作 Skill
+# Generate a writing Skill from the custom guide
 
-用户选择创建 Skill 后使用本说明。依据已交付的指南生成适合用户的写作方法。使用当前目标、范文依据和作者偏好填充说明。生成的 Skill 应能独立指导起草和改稿，也能供现有写作流程调用。
+Use these instructions after the user has chosen to create a Skill. Generate a writing method that suits the user, based on the guide already delivered. Fill the instructions with the current goal, the evidence from the exemplars and the author's preferences. The generated Skill should be able to guide drafting and revision on its own, and an existing writing workflow should also be able to call it.
 
-## 如何组织生成的 Skill
+## How to organize the generated Skill
 
-| 文件 | 写入内容 |
+| File | What to write in it |
 |---|---|
-| `SKILL.md` | 明确专业方向、文章类型、目标语言和已覆盖章节。写明何时触发、读哪些材料、按什么顺序写与核对、怎样交付。只把目标任务需要的参考文件链接进来。 |
-| `references/writing-guide.md` | 写明样本、适用范围和作者选择。按章节写分节规则，保留可回查的范文依据及适用条件。篇幅较长时才按节拆成文件。 |
+| `SKILL.md` | State the field, article type, target language and the sections covered. Describe when it is triggered, which materials to read, in what order to write and check, and how to deliver. Link only the reference files that the target task needs. |
+| `references/writing-guide.md` | State the sample, the scope and the author's choices. Write section-by-section rules, and keep traceable evidence from the exemplars and the conditions of use. Split the guide into files per section only if it is long. |
 
-私有稿件、数据和范文 PDF 沿用原项目的位置。生成的 Skill 中只存抽象写法、必要的来源定位和作者同意保留的偏好。可使用书目编号、DOI、正式链接、章节和段页等能跨项目回查的定位。无需附加运行时、记录表或校验脚本，除非实际工作需要它们。
+Private manuscripts, data and exemplar PDFs keep their location in the original project. The generated Skill stores only abstract ways of writing, necessary source locations and the preferences that the author agreed to keep. Use locations that can be traced across projects, such as bibliography numbers, DOIs, official links, sections, paragraph ids and page numbers. Do not add a runtime, record sheets or validation scripts unless the actual work needs them.
 
-## 把范文观察写成分节指令
+## Turn observations from exemplars into section-by-section instructions
 
-每条主要写法至少说清以下内容。相关信息可以合在一句或同一段，无需为每个字段建文件或表格。
+For each main way of writing, make at least the following clear. Related information can go in one sentence or one paragraph. There is no need to create a file or table for each field.
 
-| 问题 | 写入生成的指南 |
+| Question | What to write in the generated guide |
 |---|---|
-| 这节要解决读者的什么问题？ | 指定这一节要确立的认识，以及它如何接到前后章节。 |
-| 按什么顺序展开？ | 写明每段的作用，并给最关键的句子提供衔接方法。例如前句确立比较对象，后句在同一条件下给证据和判断。解释关系，以便模型按内容调整句序。 |
-| 什么情况下用？ | 写明适用的文章类型、研究设计、手头材料和可替代的展开方式。只有观测到相关功能时才认定为该类范文的写法。单篇观察标注范围。 |
-| 写作时用什么证据？ | 列出来自作者的结果、方法、图表或待核验文献，并说明这些证据能支持哪一级结论。标出证据不足时仍能完成的部分。 |
-| 用怎样的语言？ | 把风格写成可检查的行为，例如在首次比较时说明比较对象、对齐条件、度量及单位，随后用支持判断的数字。保留必要术语和结论范围。句长、段数、词频和固定禁词只在有明确适用条件时作为参考。 |
-| 依据是什么？ | 记录范文版本和相关段、句或图表，区分范文观察、作者偏好与已核实的投稿要求。用户的研究事实另用当篇研究材料或已核验的文献支持。 |
+| Which question of the reader must this section solve? | Specify the understanding that this section must establish and how it connects to the sections before and after it. |
+| In what order does it unfold? | State the function of each paragraph and give a way to connect the most important sentences. For example, the first sentence establishes what is compared, and the next gives evidence and a judgment under the same conditions. Explain the relation, so that the model can adjust the sentence order to the content. |
+| When should it be used? | State the article types, research designs and available materials it suits, and the alternative ways to unfold the section. Treat something as the way this type of exemplar is written only if the relevant function was observed. Mark the scope of an observation from a single paper. |
+| What evidence is used when writing? | List the results, methods, figures and tables that come from the author, or the literature still to be verified, and state which level of conclusion this evidence can support. Mark the parts that can still be completed when evidence is insufficient. |
+| What language should be used? | Describe style as behavior that can be checked. For example, at the first comparison state what is compared, the matched conditions, the measure and the unit, and then use the numbers that support the judgment. Keep necessary terms and the scope of the conclusions. Use sentence length, number of paragraphs, word frequency and fixed lists of banned words as a reference only if there are clear conditions of use. |
+| What is it based on? | Record the version of the exemplar and the relevant paragraph, sentence, figure or table. Distinguish observations from exemplars, author preferences and verified submission requirements. Support the user's research facts separately, with the research material of the paper at hand or with verified literature. |
 
-指南可以提供原创短例，标明示例材料和使用条件。把“更专业”“更像某刊会”改成能指出读者理解变化的指令。若不同范文采用不同段落顺序，写清可选方案和选择理由。已有稿件本身把理由、证据和过渡交代清楚时，保留清楚的安排。
+The guide may provide short original examples. Mark them as example material and state the conditions of use. Change "more professional" or "more like venue X" into instructions that point out what changes in the reader's understanding. If different exemplars use different paragraph orders, state the options and the reasons for choosing between them. If the existing manuscript already explains its reasons, evidence and transitions clearly, keep the clear arrangement.
 
-## 让生成的 Skill 照此写作
+## Make the generated Skill write in this way
 
-1. **确定任务与适用范围。** 识别本次要规划、起草、改写还是检查，以及要处理的章节、语言和稿件类型。只读当前任务相关的指南和作者指定的材料。目标变化时继续使用有依据的部分，说明哪些规则需要重查。当前投稿规则以核实的官方要求为准，写法偏好由用户决定，科学论断遵循实际证据。
-2. **先确定本篇要说什么。** 从方法、结果和已核验来源选出这节需要回答的问题、核心主张和支持它的材料。范围较大时，在起草前列出段落任务与所需证据作为工作笔记。单句或单段任务用相应范围的材料。写到缺项时继续起草有依据的内容，把待填项标明或另列给作者，正文留出可定位的位置。
-3. **选择并执行对应写法。** 用章节功能安排段落，以清楚的概念、问题或证据把句子接起来。需要不同展开顺序时，按研究类型、作者目的和读者所需的先决信息调整。写入论断前核对量值、比较条件和推断范围。比较、显著性、因果、机制及推广性分别按实际材料决定措辞。范文若同时充当研究引文，按正文论断另行核验。
-4. **反读成稿并交付。** 从写出的文本反向提取每段作用，检查前后段和关键句能否接上，逐项核对重要论断与证据、术语、引文和图表。修复有实际影响的问题，保留真实证据边界。按用户要求交付提纲、正文或修订稿。作者需要跟进的真实缺项与有价值的范文借鉴说明放在正文外。
+1. **Determine the task and scope.** Identify whether the current task is to plan, draft, rewrite or check, and which sections, language and manuscript type it concerns. Read only the guide for the current task and the materials the author specified. When the goal changes, keep using the parts that have a basis and state which rules need to be checked again. For current submission rules, verified official requirements are decisive. The user decides on writing preferences. Scientific claims follow the actual evidence.
+2. **First determine what this text is going to say.** From the methods, results and verified sources, select the question this section must answer, the core claim and the material that supports it. If the scope is large, list the paragraph tasks and the evidence they need as working notes before drafting. For a task of one sentence or one paragraph, use material of a matching scope. When you reach a missing item, continue drafting the content that has a basis. Mark the items to be filled in or list them separately for the author, and leave a place in the main text that can be located.
+3. **Choose and apply the matching way of writing.** Arrange paragraphs by the function of the section, and connect sentences through clear concepts, questions or evidence. If a different order is needed, adjust it to the type of research, the author's purpose and the prior information the reader needs. Before writing down a claim, check values, comparison conditions and the scope of inference. Decide the wording for comparison, significance, causality, mechanism and generalizability separately, each according to the actual material. If an exemplar also serves as a research citation, verify it separately against the claim in the main text.
+4. **Read the finished text back and deliver it.** Derive the function of each paragraph from the text as written. Check whether successive paragraphs and key sentences connect. Check important claims one by one against evidence, terminology, citations, figures and tables. Repair problems that have a real effect, and keep the true limits of the evidence. Deliver an outline, main text or a revised manuscript, as the user asked. Put real gaps that the author must follow up and useful notes on what was borrowed from exemplars outside the main text.
 
-用户已要求起草或改写时，直接完成已有材料支持的工作。只有缺失信息会实质改变论断、任务范围或投稿适用性时才集中提问。通过写作流程调用时，专属指南负责本次的章节结构、句段衔接和表达取舍，通用起草提示补充其未覆盖的部分。专门的引文与 LaTeX 工具按用户要求调用。
+If the user has already asked for drafting or rewriting, complete the work that the existing materials support right away. Ask questions, all at once, only if missing information would materially change the claims, the scope of the task or the suitability for submission. When the Skill is called through a writing workflow, the custom guide is responsible for the section structure, the links between sentences and paragraphs and the choices of expression in the current task. General drafting prompts supplement the parts it does not cover. Call specialized citation and LaTeX tools as the user asks.
 
-## 检查生成结果
+## Check the generated result
 
-用 `skill-creator` 的验证器检查技能入口与文件，再用一个短任务试读对应章节规则。选择能检验实际写法的场景，例如一张同时包含优势和代价的结果表，或只有初步材料的引言。检查模型是否选对规则、将对照和观察范围写清、保留会改变判断的结果，以及能否把不能判断的事项留给作者。教学数据须标明为示例。入口校验只证明文件格式有效，写作效果从试写核对。
+Use the validator of `skill-creator` to check the skill's entry point and files. Then test the rules for the matching section with a short task. Choose a scenario that tests the actual way of writing, for example a results table that contains both advantages and costs, or an introduction with only preliminary material. Check whether the model chooses the right rules, states comparisons and the scope of observations clearly, keeps results that would change the judgment, and can leave to the author what it cannot judge. Teaching data must be marked as an example. The entry point check only proves that the file format is valid. Check the writing effect in the trial text.
 
-## 调研依据
+## Research basis
 
-本生成流程使用原创指令。以下项目分别提供了可参考的设计思路，生成给个人的指南仍从本次范文与用户材料得出。
+This generation process uses original instructions. The projects below each provided design ideas for reference. The guide generated for an individual is still derived from the exemplars of this round and the user's material.
 
-- 按目标刊会比较篇章功能、出现次序和例外，记录支持归纳的出处。[Yila Target-Journal Model Builder](https://github.com/Yila-AI/awesome-research-skills/blob/main/skills/science-research-writing/references/reverse-engineering-protocol.md)
-- 章节指南解释各步骤要完成的任务、常见落差和应观察的证据。步骤按研究问题选择。[SNL-UCSB Evaluation 指南](https://github.com/SNL-UCSB/paper-writing-skill/blob/main/section_rhetorical_moves/evaluation.md)
-- 将实证强度与措辞对应，保留比较和范围。[Best-Paper-Writing-Skill 主张强度指南](https://github.com/gulucaptain/Best-Paper-Writing-Skill/blob/main/skills/bestpaper-writing/references/claim-calibration.md)
-- 为范文分配适合的参考任务，将写法出处与本文结论支持材料分开。[PaperSpine Followwriting](https://github.com/WUBING2023/PaperSpine/blob/main/paperspine5/core/01_PaperSpine4/src/skill-editions/paper-spine-followwriting/SKILL.md)
-- 围绕读者要解决的问题和上下文组织段落，按请求范围检查句间和段间衔接。[WenyuChiou 论文写作 Skill](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills/SKILL.md)
+- Compare the function of text parts, their order of appearance and exceptions per target venue, and record the sources that support the generalization. [Yila Target-Journal Model Builder](https://github.com/Yila-AI/awesome-research-skills/blob/main/skills/science-research-writing/references/reverse-engineering-protocol.md)
+- Section guides explain the task each step must complete, common gaps and the evidence to look for. Choose steps according to the research question. [SNL-UCSB Evaluation guide](https://github.com/SNL-UCSB/paper-writing-skill/blob/main/section_rhetorical_moves/evaluation.md)
+- Match the wording to the strength of the empirical evidence, and keep comparisons and scope. [Best-Paper-Writing-Skill guide on claim strength](https://github.com/gulucaptain/Best-Paper-Writing-Skill/blob/main/skills/bestpaper-writing/references/claim-calibration.md)
+- Assign each exemplar a suitable reference task, and keep the source of a way of writing apart from the material that supports the conclusions of the text at hand. [PaperSpine Followwriting](https://github.com/WUBING2023/PaperSpine/blob/main/paperspine5/core/01_PaperSpine4/src/skill-editions/paper-spine-followwriting/SKILL.md)
+- Organize paragraphs around the question the reader wants solved and the context, and check the links between sentences and between paragraphs within the requested scope. [WenyuChiou paper writing Skill](https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills/SKILL.md)

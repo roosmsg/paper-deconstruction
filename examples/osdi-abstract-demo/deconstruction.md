@@ -1,53 +1,53 @@
-# 三篇 OSDI 范文怎么拆
+# How we analyzed three OSDI papers
 
-简体中文 · [English](deconstruction_EN.md) · [返回演示](README.md)
+[Back to the demo](README.md)
 
-本例从既有语料库中选出三篇正式发表早于 2022 年的 OSDI 系统论文。用同一会议的不同系统做对照，以便看清哪些写法相通、哪些取决于工作本身。年份用于选样，本文不判断论文的具体写作工具。页码均采用 USENIX 正式版印刷页，可从官网打开论文集 PDF。
+We selected three papers formally published at OSDI before 2022. Keeping the venue the same allows us to compare writing choices across different systems. The year is a selection criterion. Page numbers refer to the printed pages of the official USENIX proceedings.
 
-本次展示核对了三篇论文的**正文标题、完整摘要、引言的局部段落及指定图表**。句序只数摘要正文，缩写和小数内部的句点不算句界。
+The walkthrough covers the section headings, complete abstracts, selected passages from the introductions, and selected figures and tables. Sentence numbering starts with the first sentence of each abstract and treats abbreviations and decimal numbers as part of a sentence.
 
-## 1. 先画章节骨架
+## Outline the papers first
 
-先按双栏阅读顺序核对一级标题，再判断每节在论证中做什么。这里用缩写后的功能名展示骨架，完整标题见论文 PDF。
+Read the top-level headings in column order, then ask what each section contributes to the argument. The outlines below use short descriptions of the original headings.
 
-| 论文 | 章节骨架 | 写作线索 |
+| Paper | Section outline | How the sections work together |
 |---|---|---|
-| TensorFlow | §1 引言 → §2 背景与动机 → §3 执行模型 → §4 扩展性案例 → §5 实现 → §6 评估 → §7 结论 | 执行模型先解释抽象。扩展性案例展示同一抽象能表达什么，评估再检验具体工作负载。 |
-| Ray | §1 引言 → §2 动机与需求 → §3 编程及计算模型 → §4 架构 → §5 评估 → §6 相关工作 → §7 讨论和经验 → §8 结论 | 先把应用需求变成系统要求，再从编程接口进入架构。§5 开头把评估拆成可回答的问题。 |
-| TVM | §1 引言 → §2 概览 → §3 计算图优化 → §4 张量算子生成 → §5 自动优化 → §6 评估 → §7 相关工作 → §8 结论 | 先给出编译流程总览，再按优化层次展开。评估按硬件类别分组，接回摘要中的跨平台目标。 |
+| TensorFlow | §1 Introduction → §2 Background and motivation → §3 Execution model → §4 Extensibility case studies → §5 Implementation → §6 Evaluation → §7 Conclusion | The execution model introduces the abstraction. The case studies show what it can express, and the evaluation tests specific workloads. |
+| Ray | §1 Introduction → §2 Motivation and requirements → §3 Programming and computation model → §4 Architecture → §5 Evaluation → §6 Related work → §7 Discussion and experiences → §8 Conclusion | Application needs become system requirements. The programming interface precedes the architecture. The evaluation opens with questions that the measurements can answer. |
+| TVM | §1 Introduction → §2 Overview → §3 Computational graph optimization → §4 Tensor operation generation → §5 Automated optimization → §6 Evaluation → §7 Related work → §8 Conclusion | The overview gives readers a map of the compiler before the paper explains its optimization layers. The evaluation returns to the portability goal by grouping results by hardware class. |
 
-## 2. 追踪句子和段落怎么接
+## Follow the transitions
 
 ### TensorFlow · OSDI 2016
 
-**摘要句链（p. 265，句 1–7）**。第 1 句直接给出系统及工作环境；第 2 句用数据流图把计算与状态放进同一表示；第 3 句把这个表示放进实际设备和集群。第 4 句才解释该设计为什么为开发者带来自由度，并与参数服务器对照。后面从任务适用范围转到实际使用，再概括论文中的性能验证。这段先让读者认识抽象，再解释抽象的用处。若跳过第 2 句，后面的灵活性就少了具体来源。
+**Abstract, p. 265, sentences 1–7.** Sentence 1 names the system and its operating environment. Sentence 2 explains how the dataflow graph represents computation and state. Sentence 3 places that representation on actual devices and clusters. Sentence 4 contrasts it with parameter-server designs and explains the resulting flexibility. The remaining sentences move from application scope to practical use and summarize the performance evidence. Without sentence 2, the flexibility claim would lose its concrete explanation.
 
-**段落接力（§1，pp. 265–266）**。引言先交代研究平台为什么重要，再把 TensorFlow 放到模型试验、训练和上线的工作中。随后用统一图模型解释系统怎样承接这些任务，再用具体训练应用衔接后文评估。
+**Introduction, §1, pp. 265–266.** The introduction moves from the importance of research platforms to the work TensorFlow supports: experimentation, training, and deployment. It explains how a unified graph serves those tasks, then introduces training applications that lead into the evaluation.
 
-**语言与图表**。机制处直接写系统怎样表示、映射对象，应用处才概括读者得到的灵活性。§6.1 的表 1（p. 276）先交代单 GPU、数值精度和粗体含义，再由正文解释关键对照。可借鉴的是先交代比较条件，再解释结果的意义。[USENIX 论文与 PDF](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi)
+**Language and displays.** The mechanism is described through what the system represents and maps. Developer flexibility follows as the consequence. Table 1 (§6.1, p. 276) identifies the single-GPU setting, numeric precision, and meaning of bold values. The prose explains the main comparison. [USENIX paper and PDF](https://www.usenix.org/conference/osdi16/technical-sessions/presentation/abadi)
 
 ### Ray · OSDI 2018
 
-**摘要句链（p. 561，句 1–6）**。第 1 句提出会与环境交互的工作负载，第 2 句把工作负载转成性能和灵活性要求，第 3 句引出 Ray。第 4 句说明统一接口能表达哪些计算，第 5 句转向承担性能任务的调度和状态组件。第 6 句给吞吐结果，并把应用比较限定在文中评估的强化学习应用上。两句分别说清“用户能表达什么”和“系统怎样执行”，读者因此能区分接口与实现。
+**Abstract, p. 561, sentences 1–6.** Sentence 1 introduces workloads that interact with their environments. Sentence 2 turns that workload into performance and flexibility requirements. Sentence 3 introduces Ray. Sentence 4 says what users can express through the interface. Sentence 5 explains which scheduling and state components address the performance requirement. Sentence 6 reports throughput and limits application comparisons to the reinforcement learning workloads evaluated in the paper. The split between sentences 4 and 5 makes the interface and implementation easy to distinguish.
 
-**段落接力（§1，pp. 561–562）**。引言由已有批处理和监督学习框架转入强化学习的动态任务，再根据模拟、训练和服务的需求解释现有框架的缺口。后面的系统段回答了为什么要在同一个框架中承载这几类工作。
+**Introduction, §1, pp. 561–562.** The introduction moves from existing batch and supervised learning frameworks to dynamic reinforcement learning workloads. It uses the needs of simulation, training, and serving to show where existing frameworks fall short. The system description then answers why a shared framework would help.
 
-**语言与图表**。用一个有单位的吞吐结果支撑规模判断，应用表现用实际比较范围限定。§3.1 的表 2（p. 564）并列任务与 actor 的不同取舍，为同一接口下两种抽象的分工提供参照。[USENIX 论文与 PDF](https://www.usenix.org/conference/osdi18/presentation/moritz)
+**Language and displays.** A throughput figure with a unit makes the scale claim concrete. The application comparison has its own scope. Table 2 (§3.1, p. 564) puts the trade-offs of tasks and actors side by side and helps explain the roles of the two abstractions. [USENIX paper and PDF](https://www.usenix.org/conference/osdi18/presentation/moritz)
 
 ### TVM · OSDI 2018
 
-**摘要句链（p. 578，句 1–9）**。第 1 句提出跨硬件部署需求。第 2、3 句把需求收窄为库支持范围和新平台的人工适配成本。第 4 句给出编译器和两层优化，第 5、6 句说明这些优化涉及哪些问题，以及如何选择低层实现。第 7、8 句分别给出现有后端的性能比较和新加速器的支持实例。第 9 句交代开源和生产使用。去掉部署成本，读者仍知道有平台差异，却少了需要自动化编译的具体理由。
+**Abstract, p. 578, sentences 1–9.** Sentence 1 identifies the need to deploy across hardware types. Sentences 2 and 3 narrow the problem to library coverage and the manual effort of adapting to new platforms. Sentence 4 introduces the compiler and its two optimization levels. Sentences 5 and 6 describe the problems it addresses and how it selects low-level implementations. Sentences 7 and 8 give comparisons on existing back ends and an example of accelerator support. Sentence 9 notes open-source and production use. Without the cost of deployment, device differences would remain clear, but the need for automation would be harder to see.
 
-**段落接力（§1–§3，pp. 578–580）**。引言把跨设备需求落到内存和计算原语的差异上，§2 先给编译流程，§3 再取其中一层展开计算图优化。读者有了整体位置，才需要理解局部变换。
+**Introduction through computational graphs, §§1–3, pp. 578–580.** The introduction turns a broad deployment problem into differences in memory and compute primitives. Section 2 maps the compiler. Section 3 explains one layer of that map, graph optimization.
 
-**语言与图表**。摘要用设备类别和一个加速器实例限定结果。图 1（p. 578）把硬件差异并排摆在读者眼前，图 2（p. 580）接着说明编译器如何组成。两张图分别解释问题和流程。[USENIX 论文与 PDF](https://www.usenix.org/conference/osdi18/presentation/chen)
+**Language and displays.** The abstract specifies hardware classes and an accelerator example. Figure 1 (p. 578) makes the hardware differences visible. Figure 2 (p. 580) shows how the compiler is organized. The first figure explains the problem and the second explains the workflow. [USENIX paper and PDF](https://www.usenix.org/conference/osdi18/presentation/chen)
 
-## 3. 比较三篇，提炼给模型的写法
+## Turn shared observations into instructions
 
-| 观察 | 写作指令 | 使用条件 |
+| Observation | Writing instruction | When to use it |
 |---|---|---|
-| TensorFlow 先定义系统和表示。Ray 先介绍工作负载。TVM 先指出部署阻力。 | 原料有清楚的操作问题时，用一件会发生的事开篇。需要解释新抽象时，先说系统处理什么，再写它解决的问题。 | 开头的场景、条件和代价都要能在作者材料中找到。 |
-| 3 篇都把系统的类别或表示讲清，再给具体机制。Ray 和 TVM 把机制接回前文提出的要求。 | 把机制写成“谁在何时做什么”，优先解释会改变测量结果的决定。让下一句沿用上一句建立的对象或条件。 | 方法足以解释机制时才写；只有整体评估时，避免把观测差异归因给未经单独检验的组件。 |
-| 3 篇都在摘要末段给应用或评估证据，TensorFlow 用概括，Ray 给明确吞吐量，TVM 强调硬件类别。 | 首要结果有可比较数字时写清对照、指标和单位。有实测代价或正确性检查影响理解时一并交代。 | 根据材料决定收尾形式。跨场景、泛化或显著性推断各需相应证据。 |
+| TensorFlow opens with the system and its representation, Ray with a workload, and TVM with a deployment obstacle. | If the brief provides a concrete operational problem, start with the event and its consequence. If readers first need a new abstraction, introduce what the system represents or handles. | Ground the setting, conditions, and cost in the author's material. |
+| All three introduce the system or representation before explaining a specific mechanism. Ray and TVM connect the mechanism to an earlier requirement. | Specify who does what and when. Choose the decision that matters to the result. Carry the relevant object or condition into the next sentence. | Use a mechanism the author can explain. A system-level comparison alone does not establish which component caused the difference. |
+| All three end with application or evaluation evidence. TensorFlow summarizes it qualitatively, Ray includes throughput, and TVM specifies hardware classes. | When comparable numbers are available, name the comparison, metric, and unit. Include measured costs or correctness checks that affect interpretation. | Match the ending to the measurements. Generalization, statistical significance, and claims about additional settings each require evidence. |
 
-这些是三篇范文支持的选择。生成的 Skill 将它们转成可执行的 [摘要写作指南](generated-skill/osdi-abstract-demo/references/writing-guide.md)，用在提供了不同机制与测量的虚构项目上。
+These observations became the [abstract guide read by the sample Skill](generated-skill/osdi-abstract-demo/references/writing-guide.md). The Skill applies them to a different mechanism and different measurements supplied by the fictional project brief. [See the draft and reproduction steps](README.md)

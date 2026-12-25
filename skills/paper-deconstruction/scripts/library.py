@@ -19,9 +19,10 @@ from typing import Any
 KINDS = {"structure", "logic", "language", "figure", "table", "citation", "layout"}
 VENUE_TYPES = {"journal", "conference", "preprint"}
 UNIT_DEFINITION = (
-    "混合计量单位：每个汉字计1；连续英文/Latin词计1（内部连字符或撇号不拆词）；"
-    "独立数字（含小数）计1；标点、空白和公式符号不计。"
-    "这不是任何刊会的正式字数算法；不从PDF换行或Markdown自动推断段落。"
+    "Mixed counting unit: each Chinese character counts as 1; each continuous Latin-script word "
+    "(such as English or Dutch) counts as 1 (an internal hyphen or apostrophe does not split it); "
+    "each separate number (decimals included) counts as 1; punctuation, white space and formula symbols do not count. "
+    "This is not the official word count method of any venue; paragraphs are not inferred from PDF line breaks or Markdown."
 )
 _LETTERS = r"A-Za-z\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u02af"
 _TOKEN = re.compile(
@@ -50,7 +51,7 @@ def read_json(path: Path) -> Any:
 
 def source_path(value: str, record_path: Path) -> Path:
     if "\0" in value:
-        raise ValueError("路径中不能含NUL字符")
+        raise ValueError("The path must not contain a NUL character")
     path = Path(value).expanduser()
     return (path if path.is_absolute() else record_path.parent / path).resolve()
 
@@ -102,29 +103,29 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
         if value is None and not required:
             return True
         if not isinstance(value, str) or (required and not value.strip()):
-            error("type", path, "必须是非空字符串" if required else "必须是字符串或null")
+            error("type", path, "Must be a non-empty string" if required else "Must be a string or null")
             return False
         return True
 
     def strings(value: Any, path: str) -> bool:
         if not isinstance(value, list) or any(not isinstance(item, str) for item in value):
-            error("type", path, "必须是字符串数组")
+            error("type", path, "Must be an array of strings")
             return False
         return True
 
     def page(value: Any, path: str) -> None:
         if value is not None and (type(value) is not int or value < 1):
-            error("page", path, "PDF页码必须是从1开始的整数或null")
+            error("page", path, "The PDF page number must be an integer starting at 1, or null")
 
     if not isinstance(record, dict):
-        error("type", "$", "记录必须是JSON对象")
+        error("type", "$", "The record must be a JSON object")
         return errors, warnings
     paper = record.get("paper")
     source = record.get("source")
     sections = record.get("sections")
     materials = record.get("materials")
     if not isinstance(paper, dict):
-        error("type", "paper", "必须是对象")
+        error("type", "paper", "Must be an object")
     else:
         for field in ("id", "title"):
             string(paper.get(field), f"paper.{field}", required=True)
@@ -134,16 +135,16 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
             strings(paper.get(field, []), f"paper.{field}")
         year = paper.get("year")
         if type(year) is not int or not 1 <= year <= 9999:
-            error("year", "paper.year", "必须是1至9999的整数年份")
+            error("year", "paper.year", "Must be an integer year from 1 to 9999")
         if not isinstance(paper.get("venue_type"), str) or paper["venue_type"] not in VENUE_TYPES:
-            error("venue_type", "paper.venue_type", "必须是journal/conference/preprint")
+            error("venue_type", "paper.venue_type", "Must be journal/conference/preprint")
     if not isinstance(source, dict):
-        error("type", "source", "必须是对象")
+        error("type", "source", "Must be an object")
     else:
         if not isinstance(source.get("coverage"), str) or source["coverage"] not in {"complete", "partial"}:
-            error("coverage", "source.coverage", "必须是complete或partial")
+            error("coverage", "source.coverage", "Must be complete or partial")
         elif source["coverage"] == "partial":
-            warn("partial_source", "source.coverage", "全文覆盖不完整；不能将拆解报告标为完整")
+            warn("partial_source", "source.coverage", "Full-text coverage is incomplete; the deconstruction report must not be marked as complete")
         strings(source.get("notes", []), "source.notes")
         for field in ("text_path", "pdf_path"):
             value = source.get(field)
@@ -151,14 +152,14 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
                 try:
                     resolved = source_path(value, record_path)
                     if not resolved.is_file():
-                        warn("missing_asset", f"source.{field}", f"来源文件不存在或不是文件：{resolved}")
+                        warn("missing_asset", f"source.{field}", f"The source file does not exist or is not a file: {resolved}")
                 except (OSError, ValueError) as exc:
-                    error("asset_path", f"source.{field}", f"非法来源路径：{exc}")
+                    error("asset_path", f"source.{field}", f"Invalid source path: {exc}")
     if not isinstance(sections, list):
-        error("type", "sections", "必须是数组")
+        error("type", "sections", "Must be an array")
         sections = []
     if not isinstance(materials, list):
-        error("type", "materials", "必须是数组")
+        error("type", "materials", "Must be an array")
         materials = []
 
     section_ids: set[str] = set()
@@ -168,58 +169,58 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
     for i, section in enumerate(sections):
         prefix = f"sections[{i}]"
         if not isinstance(section, dict):
-            error("type", prefix, "必须是对象")
+            error("type", prefix, "Must be an object")
             continue
         sid = section.get("id")
         if string(sid, prefix + ".id", required=True):
             if sid in section_ids:
-                error("duplicate_id", prefix + ".id", f"章节ID重复：{sid}")
+                error("duplicate_id", prefix + ".id", f"Duplicate section id: {sid}")
             section_ids.add(sid)
         string(section.get("title"), prefix + ".title", required=True)
         parent = section.get("parent_id")
         if string(parent, prefix + ".parent_id") and isinstance(sid, str):
             parents[sid] = parent
         if type(section.get("in_main_body")) is not bool:
-            error("type", prefix + ".in_main_body", "必须显式填写true或false")
+            error("type", prefix + ".in_main_body", "Must be set explicitly to true or false")
         paragraphs = section.get("paragraphs")
         if not isinstance(paragraphs, list):
-            error("type", prefix + ".paragraphs", "必须是数组")
+            error("type", prefix + ".paragraphs", "Must be an array")
             continue
         for j, paragraph in enumerate(paragraphs):
             pp = f"{prefix}.paragraphs[{j}]"
             if not isinstance(paragraph, dict):
-                error("type", pp, "必须是对象")
+                error("type", pp, "Must be an object")
                 continue
             pid = paragraph.get("id")
             if string(pid, pp + ".id", required=True):
                 if pid in paragraph_ids:
-                    error("duplicate_id", pp + ".id", f"段落ID重复：{pid}")
+                    error("duplicate_id", pp + ".id", f"Duplicate paragraph id: {pid}")
                 paragraph_ids.add(pid)
             string(paragraph.get("text"), pp + ".text", required=True)
             page(paragraph.get("page"), pp + ".page")
             printed_page = paragraph.get("printed_page")
             if printed_page is not None and not isinstance(printed_page, (str, int)):
-                error("type", pp + ".printed_page", "必须是字符串、整数或null")
+                error("type", pp + ".printed_page", "Must be a string, an integer or null")
             if type(printed_page) is bool:
-                error("type", pp + ".printed_page", "布尔值不是页码")
+                error("type", pp + ".printed_page", "A boolean is not a page number")
             for field in ("location", "main_function", "omission_loss", "evidence", "interpretation", "reuse"):
                 string(paragraph.get(field), f"{pp}.{field}")
             for field in ("supporting_functions", "conditions"):
                 strings(paragraph.get(field, []), f"{pp}.{field}")
             if type(paragraph.get("count_in_body")) is not bool:
-                error("type", pp + ".count_in_body", "必须显式填写true或false")
+                error("type", pp + ".count_in_body", "Must be set explicitly to true or false")
             gaps = [field for field in ("main_function", "omission_loss")
                     if not isinstance(paragraph.get(field), str) or not paragraph[field].strip()]
             if gaps and section.get("in_main_body") is True and paragraph.get("count_in_body") is True:
-                warn("annotation_gap", pp, f"段落 {pid} 未标注：{', '.join(gaps)}")
+                warn("annotation_gap", pp, f"Paragraph {pid} has no annotation for: {', '.join(gaps)}")
             rows = paragraph.get("relations", [])
             if not isinstance(rows, list):
-                error("type", pp + ".relations", "必须是数组")
+                error("type", pp + ".relations", "Must be an array")
             else:
                 for k, relation in enumerate(rows):
                     rp = f"{pp}.relations[{k}]"
                     if not isinstance(relation, dict):
-                        error("type", rp, "必须是对象")
+                        error("type", rp, "Must be an object")
                         continue
                     string(relation.get("to"), rp + ".to", required=True)
                     string(relation.get("type"), rp + ".type", required=True)
@@ -227,49 +228,49 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
                     relations.append((rp + ".to", relation.get("to")))
     for sid, parent in parents.items():
         if parent is not None and parent not in section_ids:
-            error("missing_parent", f"section:{sid}.parent_id", f"父章节不存在：{parent}")
+            error("missing_parent", f"section:{sid}.parent_id", f"The parent section does not exist: {parent}")
     for sid in parents:
         seen: set[str] = set()
         cursor: str | None = sid
         while cursor in parents:
             if cursor in seen:
-                error("parent_cycle", f"section:{sid}.parent_id", f"父章节关系存在环（涉及{cursor}）")
+                error("parent_cycle", f"section:{sid}.parent_id", f"The parent sections form a cycle (involving {cursor})")
                 break
             seen.add(cursor)
             cursor = parents[cursor]
     for path, target in relations:
         if isinstance(target, str) and target not in paragraph_ids:
-            error("missing_paragraph", path, f"关系指向不存在的段落：{target}")
+            error("missing_paragraph", path, f"The relation points to a paragraph that does not exist: {target}")
 
     material_ids: set[str] = set()
     for i, material in enumerate(materials):
         prefix = f"materials[{i}]"
         if not isinstance(material, dict):
-            error("type", prefix, "必须是对象")
+            error("type", prefix, "Must be an object")
             continue
         mid = material.get("id")
         if string(mid, prefix + ".id", required=True):
             if mid in material_ids:
-                error("duplicate_id", prefix + ".id", f"素材ID重复：{mid}")
+                error("duplicate_id", prefix + ".id", f"Duplicate asset id: {mid}")
             material_ids.add(mid)
         if not isinstance(material.get("kind"), str) or material["kind"] not in KINDS:
-            error("kind", prefix + ".kind", "非法素材种类")
+            error("kind", prefix + ".kind", "Invalid asset kind")
         for field in ("function", "observed", "reusable"):
             string(material.get(field), f"{prefix}.{field}")
         strings(material.get("conditions", []), prefix + ".conditions")
         if not isinstance(material.get("basis"), str) or material["basis"] not in {"observed", "inferred"}:
-            error("basis", prefix + ".basis", "必须是observed或inferred")
+            error("basis", prefix + ".basis", "Must be observed or inferred")
         sid = material.get("section_id")
         if string(sid, prefix + ".section_id") and sid is not None and sid not in section_ids:
-            error("missing_section", prefix + ".section_id", f"章节不存在：{sid}")
+            error("missing_section", prefix + ".section_id", f"The section does not exist: {sid}")
         pids = material.get("paragraph_ids", [])
         if strings(pids, prefix + ".paragraph_ids"):
             for pid in pids:
                 if pid not in paragraph_ids:
-                    error("missing_paragraph", prefix + ".paragraph_ids", f"段落不存在：{pid}")
+                    error("missing_paragraph", prefix + ".paragraph_ids", f"The paragraph does not exist: {pid}")
         msource = material.get("source")
         if not isinstance(msource, dict):
-            error("type", prefix + ".source", "必须是对象")
+            error("type", prefix + ".source", "Must be an object")
             continue
         page(msource.get("page"), prefix + ".source.page")
         for field in ("location", "figure_number", "asset", "url", "excerpt"):
@@ -279,14 +280,14 @@ def validate_record(record: Any, record_path: Path) -> tuple[list[dict], list[di
             try:
                 resolved = source_path(asset, record_path)
                 if not resolved.is_file():
-                    warn("missing_asset", prefix + ".source.asset", f"素材资产不存在或不是文件：{resolved}")
+                    warn("missing_asset", prefix + ".source.asset", f"The asset's file does not exist or is not a file: {resolved}")
             except (OSError, ValueError) as exc:
-                error("asset_path", prefix + ".source.asset", f"非法素材资产路径：{exc}")
+                error("asset_path", prefix + ".source.asset", f"Invalid path to the file of the asset: {exc}")
         elif isinstance(material.get("kind"), str) and material["kind"] in {"table", "figure"}:
-            warn("missing_asset", prefix + ".source.asset", "图表素材尚未保留原图/原表资产")
+            warn("missing_asset", prefix + ".source.asset", "The file of the original figure/table has not been kept yet for this figure/table asset")
     requirements = record.get("venue_requirements", {})
     if not isinstance(requirements, dict):
-        error("type", "venue_requirements", "必须是对象")
+        error("type", "venue_requirements", "Must be an object")
     else:
         for field in ("checked_on", "url"):
             string(requirements.get(field), f"venue_requirements.{field}")
@@ -306,7 +307,7 @@ def measure_record(record: dict, record_path: Path) -> dict:
     total_paragraphs = sum(1 for s in sections if s["in_main_body"]
                            for p in s["paragraphs"] if p["count_in_body"])
     if total_words == 0:
-        warnings.append(issue("empty_body", "sections", "正文计量分母为0；比例返回null", str(record_path.resolve())))
+        warnings.append(issue("empty_body", "sections", "The main text count used as the denominator is 0; ratios are returned as null", str(record_path.resolve())))
     children: dict[str, list[str]] = {s["id"]: [] for s in sections}
     direct: dict[str, dict] = {}
     excluded_sections = []
@@ -354,10 +355,10 @@ def measure_record(record: dict, record_path: Path) -> dict:
         rows.append({"id": sid, "title": section["title"], "parent_id": section.get("parent_id"),
                      "in_main_body": section["in_main_body"], "direct": d, "subtree": sub})
     return {"status": "partial" if warnings else "complete", **base,
-            "status_scope": "仅表示记录统计与字段是否有已报告缺项，不表示四层拆解已经完成。source_coverage仅表示全文获取范围。",
+            "status_scope": "Shows only whether gaps were reported in the statistics and fields of the record; it does not mean that the four-layer deconstruction is complete. source_coverage shows only how much of the full text was obtained.",
             "paper_id": record["paper"]["id"], "source_coverage": record["source"]["coverage"],
             "body": {"paragraph_count": total_paragraphs, "word_units": total_words},
-            "ratio_note": "body_ratio分母仅为正文混合计量单位；直属比例可求和，父节子树比例彼此重叠不能求和。",
+            "ratio_note": "The denominator of body_ratio is only the mixed counting units of the main text; direct ratios can be added up, but the subtree ratios of parent sections overlap and cannot be added up.",
             "sections": rows, "excluded_sections": excluded_sections,
             "excluded_paragraphs": excluded_paragraphs, "annotation_gaps": gaps}
 
@@ -372,10 +373,10 @@ def build_index(library: Path) -> tuple[dict, set[Path]]:
     root = library.resolve()
     paper_dir = root / "papers"
     if not paper_dir.is_dir():
-        errors.append(issue("missing_library", str(paper_dir), "素材库必须包含papers目录"))
+        errors.append(issue("missing_library", str(paper_dir), "The asset library must contain a papers directory"))
     record_paths = sorted(paper_dir.glob("*/record.json")) if paper_dir.is_dir() else []
     if paper_dir.is_dir() and not record_paths:
-        warnings.append(issue("empty_library", str(paper_dir), "未找到papers/*/record.json"))
+        warnings.append(issue("empty_library", str(paper_dir), "No papers/*/record.json found"))
     for path in record_paths:
         # A malformed record must not leave the originals beside it unprotected.
         protected.update(protected_paths(None, path))
@@ -392,7 +393,7 @@ def build_index(library: Path) -> tuple[dict, set[Path]]:
             continue
         paper = record["paper"]
         if paper["id"] in paper_ids:
-            errors.append(issue("duplicate_paper_id", "paper.id", f"论文ID在库内重复：{paper['id']}", str(path.resolve())))
+            errors.append(issue("duplicate_paper_id", "paper.id", f"Duplicate paper id in the library: {paper['id']}", str(path.resolve())))
             continue
         paper_ids.add(paper["id"])
         summary = dict(paper)
@@ -416,7 +417,7 @@ def build_index(library: Path) -> tuple[dict, set[Path]]:
                           "record_status": summary["record_status"]})
             materials.append(entry)
     result = {"status": "partial" if errors or warnings else "complete", "library_path": str(root),
-              "status_scope": "仅表示扫描记录是否有已报告错误/缺项，不表示论文已完成四层分析。source_coverage仅表示全文获取范围。",
+              "status_scope": "Shows only whether errors/gaps were reported for the scanned records; it does not mean that the four-layer analysis of the papers is complete. source_coverage shows only how much of the full text was obtained.",
               "records_found": len(record_paths), "papers_indexed": len(papers),
               "materials_indexed": len(materials), "errors": errors, "warnings": warnings,
               "papers": papers, "materials": materials}
@@ -429,23 +430,23 @@ def search_index(index: dict, *, query: str = "", function: str | None = None,
                  direction: str | None = None, kind: str | None = None,
                  limit: int = 20) -> dict:
     if not isinstance(index, dict) or not isinstance(index.get("materials"), list):
-        raise ValueError("索引必须是index子命令生成的对象，并含materials数组")
+        raise ValueError("The index must be an object generated by the index subcommand and contain a materials array")
     if not isinstance(index.get("papers", []), list):
-        raise ValueError("papers索引必须是数组")
+        raise ValueError("papers in the index must be an array")
     if type(limit) is not int or limit < 1:
-        raise ValueError("limit必须是正整数")
+        raise ValueError("limit must be a positive integer")
     terms = query.casefold().split()
     results = []
     for row in index["materials"]:
         if not isinstance(row, dict):
-            raise ValueError("materials索引包含非法条目")
+            raise ValueError("materials in the index contains an invalid entry")
         if not isinstance(row.get("paper_id"), str) or not row["paper_id"]:
-            raise ValueError("materials索引条目缺少paper_id")
+            raise ValueError("An entry of materials in the index has no paper_id")
         searchable = " ".join(str(row.get(field) or "") for field in
                               ("function", "paper_title", "section_title", "observed", "reusable"))
         conditions = row.get("conditions", [])
         if not isinstance(conditions, list):
-            raise ValueError("materials索引conditions必须是数组")
+            raise ValueError("conditions of an entry of materials in the index must be an array")
         searchable += " " + " ".join(str(value) for value in conditions)
         searchable = searchable.casefold()
         if not all(term in searchable for term in terms):
@@ -460,7 +461,7 @@ def search_index(index: dict, *, query: str = "", function: str | None = None,
             continue
         year = row.get("year")
         if (year_from is not None or year_to is not None) and type(year) is not int:
-            raise ValueError("materials索引year必须是整数")
+            raise ValueError("year of an entry of materials in the index must be an integer")
         if year_from is not None and year < year_from:
             continue
         if year_to is not None and year > year_to:
@@ -468,7 +469,7 @@ def search_index(index: dict, *, query: str = "", function: str | None = None,
         if direction:
             directions = row.get("directions", [])
             if not isinstance(directions, list):
-                raise ValueError("materials索引directions必须是数组")
+                raise ValueError("directions of an entry of materials in the index must be an array")
             if not any(direction.casefold() in str(value).casefold() for value in directions):
                 continue
         if kind and row.get("kind") != kind:
@@ -479,7 +480,7 @@ def search_index(index: dict, *, query: str = "", function: str | None = None,
     matched_papers = [paper for paper in index.get("papers", [])
                       if isinstance(paper, dict) and paper.get("id") in matched_ids]
     return {"status": index.get("status", "unknown"),
-            "search_method": "Unicode casefold字面包含匹配；query以空白分词，所有词及过滤条件取交集；无向量/语义检索。",
+            "search_method": "Literal substring match after Unicode casefold; query is split on white space, and all words and filters must match; no vector/semantic search.",
             "matched_count": len(results), "returned_count": min(len(results), limit),
             "results": returned, "papers": matched_papers, "index_errors": index.get("errors", []),
             "index_warnings": index.get("warnings", [])}
@@ -499,7 +500,7 @@ def emit(result: dict, output: str | None = None, protected: set[Path] | None = 
                     continue
         if same_file:
             result = {"status": "invalid", "errors": [issue("protected_output", str(path),
-                      "输出路径不能覆盖源record、论文来源或图表资产")], "warnings": []}
+                      "The output path must not overwrite a source record, a paper source or a figure/table file")], "warnings": []}
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return False
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -512,26 +513,26 @@ def emit(result: dict, output: str | None = None, protected: set[Path] | None = 
 def positive_limit(value: str) -> int:
     result = int(value)
     if result < 1:
-        raise argparse.ArgumentTypeError("limit必须大于0")
+        raise argparse.ArgumentTypeError("limit must be greater than 0")
     return result
 
 
 def cli(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="论文拆解记录统计、本地素材索引和字面检索")
+    parser = argparse.ArgumentParser(description="Statistics for paper deconstruction records, a local asset index and literal search")
     commands = parser.add_subparsers(dest="command", required=True)
-    measure = commands.add_parser("measure", help="统计显式章节/段落，不修改源记录")
+    measure = commands.add_parser("measure", help="Count the explicit sections/paragraphs without changing the source record")
     measure.add_argument("record")
     measure.add_argument("--output")
-    index = commands.add_parser("index", help="只扫描LIBRARY/papers/*/record.json")
+    index = commands.add_parser("index", help="Scan only LIBRARY/papers/*/record.json")
     index.add_argument("library")
     index.add_argument("--output")
-    search = commands.add_parser("search", help="检索索引中的素材行（交集过滤）")
+    search = commands.add_parser("search", help="Search the asset rows in the index (all filters must match)")
     search.add_argument("index")
     search.add_argument("--query", default="")
     search.add_argument("--function")
     search.add_argument("--section")
     search.add_argument("--venue-type", choices=sorted(VENUE_TYPES))
-    search.add_argument("--venue", help="刊会名称子串，casefold匹配")
+    search.add_argument("--venue", help="Substring of the venue name, matched after casefold")
     search.add_argument("--year-from", type=int)
     search.add_argument("--year-to", type=int)
     search.add_argument("--direction")
@@ -549,9 +550,9 @@ def cli(argv: list[str] | None = None) -> int:
             saved = emit(result, args.output, protected)
         else:
             if any(value is not None and not 1 <= value <= 9999 for value in (args.year_from, args.year_to)):
-                raise ValueError("年份过滤值必须为1至9999")
+                raise ValueError("Year filter values must be from 1 to 9999")
             if args.year_from is not None and args.year_to is not None and args.year_from > args.year_to:
-                raise ValueError("year-from不能晚于year-to")
+                raise ValueError("year-from must not be later than year-to")
             result = search_index(read_json(Path(args.index)), query=args.query,
                                   function=args.function, section=args.section, venue_type=args.venue_type, venue=args.venue,
                                   year_from=args.year_from, year_to=args.year_to,

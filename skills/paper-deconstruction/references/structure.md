@@ -1,68 +1,68 @@
-# 拆结构：章节、段落、篇幅与图文配置
+# Deconstructing structure: sections, paragraphs, length, and figures and tables
 
-本层产出论文骨架，回答“论文由哪几块组成、各块占多少、段落和图表怎样分布”。先做结构观察，再进入 [logic.md](logic.md) 的正文分析。原稿采用什么结构，就记录什么结构；综述、方法论文、会议短文不必套用引言—方法—结果—讨论。
+This layer produces the skeleton of the paper. It answers the question "which blocks make up the paper, how much space does each take, and how are the paragraphs, figures and tables distributed". First observe the structure, then move on to the analysis of the main text in [logic.md](logic.md). Record the structure that the original uses, whatever it is. Reviews, methods papers and short conference papers do not have to be forced into introduction, methods, results, discussion.
 
-## 1. 第一遍只识别标题与版面块
+## 1. In the first pass, identify only headings and layout blocks
 
-1. 读取全文的标题层级、目录和页面缩略图，只识别大标题、小标题及其范围；忽略正文的研究含义。
-2. 为每个章节保留原题名、层级、顺序和位置。没有标题的开篇正文可命名为“未命名开篇部分”，同时说明这是分析者添加的定位名称。
-3. 识别正文、标题、图、表、题注、脚注、参考文献、页眉页脚等块，确认阅读顺序。统计段落边界可以查看首尾与缩进，不在这一遍解释段落功能。
-4. 标出独立摘要、正文、参考文献、附录和补充材料。正文后的致谢、贡献、声明等记录为独立部分，不默认计入正文比例。
+1. Read the heading levels of the full text, the table of contents and the page thumbnails. Identify only the headings, the subheadings and their scope. Ignore what the main text says about the research.
+2. For each section, keep the original title, level, order and position. Opening text without a heading can be named "untitled opening part". State that the analyst added this name to mark the location.
+3. Identify the blocks: main text, headings, figures, tables, captions, footnotes, references, headers and footers, and so on. Confirm the reading order. To count paragraph boundaries you can look at first and last lines and indentation. Do not explain paragraph functions in this pass.
+4. Mark the separate abstract, main text, references, appendices and supplementary material. Record acknowledgments, contributions, statements and the like after the main text as separate parts. By default, do not include them in the main-text ratios.
 
-不要把 PDF 每行、每个文本框或每页视为一段。双栏正文按实际阅读顺序处理；跨页、跨栏续写的同一段只记一次。列表、公式前后、嵌套标题处的边界不能确定时，记录对应页与不确定原因，再回到原页核对。不能确认的范围使用“待核对”，不要用推算数填成精确统计。
+Do not treat every line, every text box or every page of a PDF as a paragraph. Process two-column text in the actual reading order. Count a paragraph that continues across pages or columns only once. When the boundary at a list, before or after a formula, or at a nested heading cannot be determined, record the page and the reason for the uncertainty, then go back to the original page to check. Use "to be checked" for anything that cannot be confirmed. Do not enter an estimated number as an exact statistic.
 
-## 2. 建立段落位置表，随后统计
+## 2. Build a paragraph location table, then count
 
-给正文原始段落分配论文内部的编号，如 `s-intro-p01`，用于定位和素材关联。保存正文文本及可取得的位置：PDF 页序、印刷页码、章节、段落序号，必要时加栏位或版面块位置。PDF 页序与印刷页码分别记录，缺失时留空。
+Assign ids within the paper to the original paragraphs of the main text, such as `s-intro-p01`, for locating them and linking assets. Save the main text and the locations that can be obtained: PDF page index, printed page number, section, paragraph number and, when needed, the column or the position of the layout block. Record the PDF page index and the printed page number separately, and leave them empty when they are missing.
 
-统计表至少给出：
+The statistics table gives at least:
 
-| 章节 | 子节 | 正文段数 | 正文字数/词数 | 占正文比例 | 图/表及所在位置 | 边界说明 |
+| Section | Subsection | Main-text paragraphs | Main-text characters/words | Share of the main text | Figures/tables and their position | Notes on boundaries |
 |---|---|---:|---:|---:|---|---|
-| 原标题 | 原小标题或无 | 核对后的数量 | 同一计量口径 | 计算值或明确标记的估计 | 编号、页序、邻接段 | 已核对/待核对及原因 |
+| Original title | Original subheading or none | Number after checking | Same counting rule | Calculated value or clearly marked estimate | Number, page index, adjacent paragraph | Checked / to be checked, with reason |
 
-篇幅的两个口径分别报告：
+Report the two measures of length separately:
 
-- **内容口径**：某部分正文的字数/词数 ÷ 所选范围内正文总字数/词数。说明摘要、标题、题注、表内数据、脚注、引用列表、附录和补充材料的计入情况。默认正文主比例不含这些独立内容；另列其数量或长度。
-- **版面口径**：页面数、栏位、图表占用、题注占用及文字密度。两节共用一页时不能把整页归给其中一节；无法精确测量就标为目测估算。
+- **Content measure**: the number of characters/words in the main text of a part ÷ the total number of characters/words of the main text within the selected scope. State whether the abstract, headings, captions, data in tables, footnotes, reference list, appendices and supplementary material are counted. By default, the primary main-text ratio does not include these separate items. List their number or length separately.
+- **Layout measure**: number of pages, columns, space taken by figures and tables, space taken by captions, and text density. When two sections share a page, do not assign the whole page to one of them. When it cannot be measured precisely, mark it as a visual estimate.
 
-英文以词数报告，中文以明确口径的字数报告。混合语言正文使用统一、已声明的计量方式，不混用分母；统计工具采用的规则要附在报告中。若主分析只包含部分章节，比例分母必须叫“本次分析范围”，不能写“全文”。
+Report English and Dutch texts in words, and Chinese texts in characters with an explicit counting rule. For main text in mixed languages, use one stated method of counting and do not mix denominators. Add the rule used by the counting tool to the report. When the main analysis covers only some of the sections, call the denominator of the ratios "scope of this analysis". Do not write "full text".
 
-父节含子节时，汇总包括其直属正文和子节正文，但汇总表避免将父节与子节再次相加。段落数、字词数均不能通过图示比例反推。保留精度适合材料质量的比例，人工估算加“约”；不能把用户例图中的比例作为目标值。
+When a parent section contains subsections, its total includes the main text directly under it and the main text of its subsections. In the summary table, avoid adding parent sections and subsections together again. Do not work back from the proportions in a diagram to paragraph, character or word counts. Keep ratios at a precision that suits the quality of the material, and add "approx." to manual estimates. Do not use the proportions in an example figure from the user as target values.
 
-## 3. 建立图表与段落映射
+## 3. Map figures and tables to paragraphs
 
-逐项记录图、表、框及重要示意图：原编号、类型、题注、源页、版面位置、首次正文提及位置、主要解释段落、关联子图。分开记录“原 PDF 放置位置”和“论证中首次使用位置”，两者可能因期刊排版不同而分离。
+Record each figure, table, box and important diagram: original number, type, caption, source page, position in the layout, position of the first mention in the main text, main paragraphs that explain it, and related subfigures. Record the "position in the original PDF" and the "position of first use in the argument" separately. The two can be apart because of how the journal lays out its pages.
 
-从映射中提炼三个可学习内容：
+Draw three kinds of learnable content from the mapping:
 
-- **比例知识**：本篇各部分实际分配多少，以及什么内容占用主要篇幅。
-- **段落知识**：每节如何划分小节、段落长短和分布，是否有较长的连续段落或简短的过渡段。
-- **图表知识**：哪些文字需要图表支撑、先引图还是先叙述、一个图表对应多少解释段，图注与正文怎样分工。
+- **Knowledge about ratios**: how much each part of this paper actually gets, and which content takes up most of the length.
+- **Knowledge about paragraphs**: how each section is divided into subsections, the length and distribution of paragraphs, and whether there are long uninterrupted paragraphs or brief transition paragraphs.
+- **Knowledge about figures and tables**: which text needs the support of a figure or table, whether the figure is cited first or the text comes first, how many explanatory paragraphs go with one figure or table, and how captions and main text divide the work.
 
-第一遍只报告观察到的分布。关于“为什么这样安排”的解释，在逻辑分析后补入，并标为分析者解释。不要由单篇分布直接推出“这个期刊必须这样写”。
+In the first pass, report only the distribution you observe. Add explanations of "why it is arranged this way" after the logic analysis, and mark them as the analyst's explanation. Do not conclude directly from the distribution in one paper that "this journal requires it to be written this way".
 
-## 4. 输出骨架图
+## 4. Output the skeleton map
 
-使用树状文本保证可以复制；章节比例与段数来自本次统计。下列是**待填模板，不是真论文结果**：
+Use a text tree so that it can be copied. The section ratios and paragraph counts come from this count. The following is a **template to fill in, not the result of a real paper**:
 
 ```text
-论文：<题名>；比例分母：<范围和计量口径>
-├─ <原节标题>（<正文比例>，<段数>段）
-│  ├─ <原小标题>（<段数>段；<图/表编号或无>）
-│  └─ <原小标题>（<段数>段；<图/表编号或无>）
-├─ <原节标题>（<正文比例>，<段数>段）
-│  └─ <位置范围>；图文配置：<对应关系>
-└─ <原节标题>（<正文比例>，<段数>段）
+Paper: <title>; ratio denominator: <scope and counting rule>
+├─ <original section heading> (<share of the main text>, <number> paragraphs)
+│  ├─ <original subheading> (<number> paragraphs; <figure/table number or none>)
+│  └─ <original subheading> (<number> paragraphs; <figure/table number or none>)
+├─ <original section heading> (<share of the main text>, <number> paragraphs)
+│  └─ <location range>; figures and text: <how they correspond>
+└─ <original section heading> (<share of the main text>, <number> paragraphs)
 
-单列：摘要<长度>；参考文献<范围>；补充材料<是否分析>
-待核对：<具体页/段及原因，或无>
+Listed separately: abstract <length>; references <range>; supplementary material <analyzed or not>
+To be checked: <specific page/paragraph and reason, or none>
 ```
 
-进入逻辑层后，可在第二版树图中追加“第几段承担什么功能”。第一版和统计表不因后续解释而改变原文层级或统计口径。用户需要可视化时可追加 Mermaid，树状文本仍保留。
+After moving on to the logic layer, you can add "which paragraph carries which function" in a second version of the tree. The heading levels of the original and the counting rules in the first version and the statistics table do not change because of later explanations. When the user needs a visualization, you can add Mermaid. Keep the text tree as well.
 
-## 5. 入库与检查
+## 5. Save to the library and check
 
-按 [library.md](library.md) 的统一记录保存章节与段落。把结构样例作为 `materials` 中的结构素材：`observed` 写该论文的实际安排，`reusable` 写可用于哪些写作决策，`conditions` 写文章类型、研究形式及投稿目标限制，`source` 指向原文位置或骨架报告。
+Save sections and paragraphs in the unified record described in [library.md](library.md). Save structure examples as structure assets in `materials`: in `observed`, write the actual arrangement in this paper; in `reusable`, write which writing decisions it can be used for; in `conditions`, write the limits set by article type, form of research and submission target; and let `source` point to the location in the original or to the skeleton report.
 
-交付前核对：标题层级没有虚构；跨页段没有重复计数；正文分母明确；父子节没有重复汇总；图表均能回到原页；估算与待核对项没有伪装成精确值。多篇范文的共同规律另作比较，保留每篇的实际记录及差异，不用简单平均取代文章类型判断。
+Before delivery, check that: no heading levels were invented; paragraphs that continue across pages were not counted twice; the main-text denominator is clear; parent sections and subsections were not summed twice; every figure and table can be traced to its original page; estimates and items to be checked are not presented as exact values. Compare the shared patterns of several exemplars separately. Keep the actual record and the differences of each paper, and do not let a simple average replace a judgment about the article type.

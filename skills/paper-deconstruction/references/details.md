@@ -1,75 +1,75 @@
-# 拆细节：图表、引用与版面微操
+# Deconstructing details: tables, figures, citations and fine layout choices
 
-本层从原 PDF 或出版网页观察真实呈现方式，用可回到原件的示例解释细节如何帮助阅读。解析文本用于查找，原始版面用于核对；仅凭 Markdown 不能判断小数对齐、双栏布局或跨页表格是否完整。
+This layer observes the real presentation in the original PDF or the published web page, and uses examples that can be traced back to the original to explain how details help the reader. Use the parsed text to find things and the original layout to check them. Markdown alone cannot tell you whether decimals are aligned, how a two-column layout works or whether a table across pages is complete.
 
-## 1. 表格怎么排
+## 1. How tables are laid out
 
-对每张表记录：原编号及标题、表头层级、变量名和单位、行列分组、数据表示方式、小数位、对齐方式、缺失值与零值表示、显著性标注、统计缩写、表注和首次提及段落。
+Record for each table: original number and title, levels of the header, variable names and units, grouping of rows and columns, how the data are shown, number of decimals, alignment, how missing values and zeros are shown, significance marks, statistical abbreviations, table notes, and the paragraph that first mentions it.
 
-分析时解释具体作用，例如表头是否消除单位歧义、分组是否方便跨条件比较、表注是否说明模型或样本范围。观察范文实际保留几位小数，但不自动将它推广为统计报告规则。
+In the analysis, explain what each choice does. For example: does the header remove ambiguity about units, does the grouping make it easy to compare across conditions, do the table notes explain the scope of the model or sample. Observe how many decimals the exemplar really keeps, but do not automatically extend this to a rule for statistical reporting.
 
-**必须保留完整原表及表注作为示例**：
+**Always keep the complete original table with its notes as the example**:
 
-- 优先保留原始页面、清晰裁剪图或来源提供的原表资源，并附来源位置。
-- 裁剪范围包含表号、标题、全部表头和数据，以及完整表注、显著性说明、缩写说明和来源行。
-- 跨页表保留所有续页、重复表头和续表标记，按原顺序组合或并列展示；不能只保留第一页。
-- 表被解析成 Markdown/HTML 时，保留解析表便于检索，原表作为核对依据，两者不相互替代。
-- 缺页、低清或访问受限时说明缺失范围，保留可获取的原件位置，不重画一张猜测的“原表”。
+- Preferably keep the original page, a clear crop or the original table file offered by the source, together with its position in the source.
+- The crop includes the table number, title, all headers and data, and the complete table notes, explanation of significance, explanation of abbreviations and source line.
+- For a table across pages, keep all continuation pages, repeated headers and continuation marks, and combine them or show them side by side in the original order. Do not keep only the first page.
+- When a table has been parsed into Markdown/HTML, keep the parsed table for searching and the original table as the basis for checking. Neither replaces the other.
+- If pages are missing, the resolution is low or access is restricted, state what is missing and keep the position of the original that can be reached. Do not redraw a guessed "original table".
 
-保留表格用于用户的私有分析示例，附来源及可取得的许可信息；对外复用原图表时，按实际来源许可和使用场景处理。
+The tables are kept as private examples for the user's analysis, with their source and any license information available. For external reuse of original figures and tables, act according to the actual license of the source and the situation in which they are used.
 
-## 2. 图怎么用
+## 2. How figures are used
 
-对所有图及子图记录：原编号、类型、子图顺序、编码方式（颜色、线型、符号）、坐标与单位、图题和题注、版面位置、首次正文提及段落、主要解释段落。分开记录“在 PDF 放在哪里”与“在哪个论证步骤首次使用”。
+Record for all figures and subfigures: original number, type, order of the subfigures, encoding (color, line type, symbols), axes and units, title and caption, position on the page, the paragraph in the main text that first mentions it, and the paragraph that mainly explains it. Record "where it is placed in the PDF" and "in which step of the argument it is first used" separately.
 
-看以下分工：正文提出什么主张，图提供什么证据，图注交代什么方法与标识；哪些信息出现在图注而非正文；一张复合图是否串起不同分析步骤。需要示例时保存完整图及题注，子图放大版附在完整图之后，不能只用局部替代全图。
+Look at this division of work: which claim the main text makes, which evidence the figure provides, which method and labels the caption explains; which information appears in the caption and not in the main text; whether a composite figure links different steps of the analysis. When an example is needed, save the complete figure with its caption. Put an enlarged subfigure after the complete figure; never replace the whole figure with a part of it.
 
-图题观察其命名方式，如主题型、方法型或结论型。是否适合用户论文取决于目标刊会、图的证据和用户想表达的任务，不直接复制原文研究结论作新图题。
+For figure titles, observe the way of naming, such as by topic, by method or by conclusion. Whether this suits the user's paper depends on the target venue, the evidence in the figure and the task the user wants to express. Do not copy a research conclusion from the original as a new figure title.
 
-## 3. 引用怎么嵌
+## 3. How citations are embedded
 
-对代表性引用记录原文位置和必要短片段，观察：
+For representative citations, record the position in the original and the short fragment needed, and observe:
 
-- 作者或研究是否成为句子的语法成分，还是在句尾/分句后给出引用。
-- 数字制或作者—年份制，单篇还是组合引用，标点与引用的位置。
-- 引用承担的是背景依据、前作归属、方法来源、结论比较、争议呈现，还是某项具体主张的支持。
-- 句中多项主张各由哪些文献支持，不能因句尾有引用就认为整段均被覆盖。
+- Whether the author or study is a grammatical part of the sentence, or whether the citation comes at the end of the sentence or clause.
+- Numeric or author-year style, a single citation or a combined one, and the position of punctuation and citation.
+- What the citation does: background evidence, credit to earlier work, source of a method, comparison of conclusions, presentation of a debate, or support for a specific claim.
+- Which references support each of several claims in one sentence. A citation at the end of a sentence does not mean that the whole paragraph is covered.
 
-需要深入确认引用内容时回查该文献，区分“范文作者如此引用”与“来源确实支持该主张”。本层记录嵌入策略，不能把范文的参考文献搬到用户论文中作为未核实的证据。
+When the content of a citation needs a deeper check, go back to that reference, and distinguish "the author of the exemplar cites it this way" from "the source really supports this claim". This layer records the strategy for embedding citations. Do not move the references of the exemplar into the user's paper as unverified evidence.
 
-## 4. 段落和篇幅微操
+## 4. Fine choices in paragraphs and length
 
-保留原稿观察：标题是否编号、标题层级及命名、单双栏、每页/每栏的大致段落密度、段落长度、公式与正文连接、图表跨栏、摘要字数/词数与结构、图注和表注的长度。页面密度如只能目测，就标“约”和观察页范围。
+Keep observations of the original: whether headings are numbered, heading levels and naming, one or two columns, the approximate paragraph density per page or column, paragraph length, how equations connect to the main text, figures and tables that span columns, the number of characters or words and the structure of the abstract, and the length of figure captions and table notes. If page density can only be estimated by eye, mark it "approximately" and give the range of pages observed.
 
-摘要长度单列并注明计量规则，避免与正文比例混算。首页、末页、满页图表和普通正文页分开观察；不能从一页推断整篇的典型密度。
+List the length of the abstract separately and state the counting rule, so that it is not mixed into the proportions of the main text. Observe the first page, the last page, pages filled with figures or tables and ordinary pages of main text separately. One page does not tell you the typical density of the whole paper.
 
-每项建议必须区别三种依据：
+Every recommendation must distinguish three kinds of basis:
 
-| 依据 | 表述方式 | 如何使用 |
+| Basis | How to phrase it | How to use it |
 |---|---|---|
-| 范文实际呈现 | “这篇出版稿采用……” | 学习该文的阅读组织与视觉呈现 |
-| 当前官方投稿要求 | “目标刊会在<核查日期>要求……”并附官方来源 | 按文章类型、投稿阶段、年份/track 适配 |
-| 分析者建议 | “针对用户材料，可考虑……” | 依据写作任务提出可选方案 |
+| What the exemplar really shows | "This published version uses…" | Learn from how this paper organizes reading and presents things visually |
+| Current official submission requirements | "On <date checked>, the target venue requires…" with the official source | Adapt to article type, submission stage, year/track |
+| Advice of the analyst | "For the user's material, … could be considered" | Offer options based on the writing task |
 
-出版后排版可能由出版社处理；出版双栏不能推出投稿必须双栏。会议要求可能随年份、track 和投稿阶段变化，使用建议前按目标官方要求核查；未核查时标为未核查，不以范文填补规定。
+The layout of the published version may be the work of the publisher. A published version in two columns does not mean that the submission must have two columns. Conference requirements can change with the year, track and submission stage, so check them against the official requirements of the target before using a recommendation. If they have not been checked, mark them as not checked and do not fill in rules from an exemplar.
 
-## 5. 输出示意
+## 5. Sketch of the output
 
-以下是**待填模板，不是已取得的论文示例**：
+The following is a **template to fill in, not an example taken from a paper**:
 
-| 对象 | 原文位置/资产 | 观察到的安排 | 作用解释 | 可迁移做法及条件 |
+| Object | Position in the original / asset file | Arrangement observed | What it does | Reusable practice and conditions |
 |---|---|---|---|---|
-| 表<原编号> | <页序；完整表及表注文件> | <表头、精度、标记和表注> | <为什么有助于理解> | <适合什么数据；需核对什么> |
-| 图<原编号> | <源页；完整图及题注> | <图型、子图、版面位置> | <与正文的证据分工> | <用户何种分析可借鉴> |
-| 引用样例 | <章节；段号；必要短片段> | <句中/句尾及组合方式> | <该引用承担的功能> | <用户需提供和核验的文献> |
-| 摘要/标题/栏位 | <位置与计量方式> | <实际观察值> | <阅读作用> | <出版观察/官方要求/建议> |
+| Table <original number> | <page number; file with the complete table and its notes> | <header, precision, marks and notes> | <why it helps understanding> | <which data it suits; what must be checked> |
+| Figure <original number> | <source page; complete figure and caption> | <figure type, subfigures, position on the page> | <how evidence is divided between it and the main text> | <which analysis of the user can borrow from it> |
+| Citation sample | <section; paragraph id; short fragment needed> | <within or at the end of the sentence, and how citations are combined> | <the function of this citation> | <references the user must provide and verify> |
+| Abstract/heading/columns | <position and way of measuring> | <value actually observed> | <what it does for the reader> | <observation of the published version / official requirement / advice> |
 
-报告中嵌入可取得的原图表预览并附来源链接或原件位置。资源路径和引用位置必须能回到实际文件或网页；没有资产时明确注明。
+Embed previews of the original figures and tables that can be obtained in the report, with a link to the source or the position of the original. File paths and citation positions must lead back to an actual file or web page. If there is no asset file, say so explicitly.
 
-## 6. 入库与检查
+## 6. Save to the library and check
 
-按 [library.md](library.md) 存为细节素材。`observed` 记录表头、图文关系或引用嵌入等实际特征，`reusable` 记录可学习的呈现动作，`conditions` 记录数据类型、统计要求、文章类型和目标要求，`source.asset` 指向完整示例，`paragraph_ids` 关联首次提及或主要解释段。
+Save these as detail assets according to [library.md](library.md). `observed` records actual features such as headers, the relation between figure and text or the embedding of citations, `reusable` records the presentation practice that can be learned, `conditions` records the data type, statistical requirements, article type and requirements of the target, `source.asset` points to the complete example, and `paragraph_ids` links to the paragraph of first mention or main explanation.
 
-同一张图表与结构素材共享原始资产，不生成内容不同但同名的版本。原表资源、解析表和分析说明各有明确身份，避免把重建结果误当原件。
+When the same figure or table is also a structure asset, both share the original asset file. Do not create versions with the same name and different content. The original table file, the parsed table and the explanation of the analysis each have a clear identity, so that a reconstruction is not mistaken for the original.
 
-交付前实际打开原图表核对完整性和可读性，确认跨页续表无遗漏；每项图文关系有段落位置；引用策略未替代引用验证；排版观察未冒充官方规定；无法获取的细节已说明缺失及其影响。
+Before delivery, really open the original figures and tables and check that they are complete and readable. Confirm that no continuation of a table across pages is missing; that every relation between figure and text has a paragraph position; that the citation strategy has not replaced the verification of citations; that observations of the layout are not passed off as official rules; and that details that could not be obtained are named, together with what their absence affects.

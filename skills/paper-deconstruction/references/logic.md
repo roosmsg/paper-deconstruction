@@ -1,89 +1,89 @@
-# 拆逻辑：每段负责什么，怎样推进论证
+# Deconstructing logic: what each paragraph is responsible for and how it moves the argument forward
 
-本层追踪段落怎样推动全文，以及段内的句子怎样共同完成一项写作任务。完成 [structure.md](structure.md) 的结构统计后，沿原文顺序逐段阅读。逐段覆盖本次分析范围。
+This layer traces how the paragraphs move the full text forward, and how the sentences within a paragraph complete one writing task together. After the structure statistics in [structure.md](structure.md) are complete, read paragraph by paragraph in the order of the original. Cover every paragraph within the scope of this analysis.
 
-## 1. 逐段建立功能记录
+## 1. Build a function record paragraph by paragraph
 
-每读完一段，记录下列内容，再读下一段：
+After reading each paragraph, record the following before you read the next one:
 
-| 项目 | 要写清楚的内容 |
+| Item | What to write down clearly |
 |---|---|
-| 位置 | 原章节、段号、PDF 页序和可取得的印刷页码 |
-| 主功能 | 这段对论证最主要的贡献 |
-| 辅助功能 | 同段确实承担的其他任务；没有则留空 |
-| 删除损失 | 删掉后缺失的具体信息、连接或证据 |
-| 段间关系 | 与前段、后段或远处段落的关系及理由 |
-| 证据 | 作者用什么数据、图表、公式、文献或推理支持这一段 |
-| 观察与解释 | 原文明示的内容，以及分析者据此做出的解释 |
-| 可迁移写法 | 用户可借鉴的段落任务和衔接方法，以及适用条件 |
+| Location | Original section, paragraph id, PDF page index and the printed page number if available |
+| Main function | The most important contribution of this paragraph to the argument |
+| Supporting functions | Other tasks that the same paragraph really carries out; leave empty if there are none |
+| Omission loss | The specific information, connection or evidence that is missing when the paragraph is removed |
+| Relation between paragraphs | The relation to the previous paragraph, the next paragraph or a paragraph further away, with the reason |
+| Evidence | The data, figures, tables, formulas, literature or reasoning the author uses to support this paragraph |
+| Observation and explanation | What the original states explicitly, and the explanation the analyst bases on it |
+| Reusable | The paragraph task and the way of linking that the user can learn from, and the conditions of use |
 
-主功能用动作写，如“把争议收窄为一个可检验的问题”“说明变量如何测量”“用对照实验排除某种解释”。“介绍方法”“很重要”“承上启下”只有类别，没有说明该段的具体任务，应继续细化。
+Write the main function as an action, such as "narrow the debate to one testable question", "explain how the variable is measured" or "rule out one explanation with a controlled experiment". "Introduces the method", "is important" and "links what comes before and after" give only a category and do not state the specific task of the paragraph. Refine them further.
 
-同段可以既回顾前作又提出缺口，也可以既报告结果又解释结果。允许主功能加辅助功能，不为标签整齐而重划原文段落。只有一个原始段落确实包含多个论证动作时，解释其内部顺序，仍保留同一段号。
+One paragraph can both review earlier work and point out a gap, or both report results and explain them. Allow a main function plus supporting functions, and do not redraw the paragraphs of the original to make the labels tidy. When a single original paragraph really contains several argumentative actions, explain their order within the paragraph and keep the same paragraph id.
 
-## 2. 先写观察，再判断功能与损失
+## 2. Write the observation first, then judge function and loss
 
-先概括该段明确写了什么、引用或展示了什么，再判断它在全文中的功能。区别三类表述：
+First summarize what the paragraph explicitly says, and what it cites or shows. Then judge its function in the full text. Distinguish three kinds of statements:
 
-- “作者明确提出/报告”：原文直接支持。
-- “这一段在论证中起到……”：根据上下文得到的功能解释。
-- “这种安排可迁移到……”：为用户写作提出的应用建议。
+- "The author explicitly states/reports": supported directly by the original.
+- "In the argument, this paragraph serves to …": an explanation of the function, derived from the context.
+- "This arrangement can be reused for …": a suggestion for applying it in the user's writing.
 
-引用依据使用段号、图表号、原文位置和必要的短片段；不要复述整段充当功能分析。对含混的关系写明不确定点，不补造作者的意图、实验理由或缺失的结果。
+Refer to evidence with paragraph ids, figure and table numbers, locations in the original and short fragments where needed. Do not retell the whole paragraph as if that were a function analysis. When a relation is ambiguous, write down what is uncertain. Do not make up the author's intention, the reason for an experiment or missing results.
 
-删除损失必须具体。问“缺的是背景、研究缺口、操作信息、证据，还是从上一结论走向下一结论的连接”。若内容已在别处完整出现，说明“主要增加强调/例证，核心论证在某段仍保留”；确有重复则如实记录。这个问题用于理解分工，不能自动变成要求删除原稿的修改意见。
+The omission loss must be specific. Ask: "Is what goes missing background, a research gap, operational information, evidence, or the connection that leads from the previous conclusion to the next one?" If the content already appears in full elsewhere, state that the paragraph "mainly adds emphasis or examples, and the core argument is still present in paragraph …". If there really is repetition, record it as it is. This question serves to understand the division of work. It must not automatically become a revision comment that asks for the original text to be deleted.
 
-## 3. 标出段与段的关系
+## 3. Mark the relations between paragraphs
 
-沿着段落链查找实际关系，必要时跨节连接：
+Follow the chain of paragraphs to find the actual relations, and connect across sections when needed:
 
-| 常见关系 | 要解释什么 |
+| Common relation | What to explain |
 |---|---|
-| 递进/收窄 | 前段提出大问题，后段怎样缩小范围或增加一个约束 |
-| 论证/举证 | 后段提供哪项证据支持前段哪项主张 |
-| 回答 | 哪个结果或说明回答了前面哪个问题 |
-| 对照 | 与前段、另一方法或已有研究在哪一点比较 |
-| 转折/让步 | 承认什么，再调整什么判断 |
-| 条件/依赖 | 下一论断需要本段先建立什么条件 |
-| 强调/补充 | 增加什么信息，是否引入新的论证步骤 |
-| 收束/衔接 | 怎样合并前文判断，或引出下一节任务 |
+| Progression / narrowing | The earlier paragraph raises a large question; how the later paragraph reduces the scope or adds a constraint |
+| Argument / evidence | Which evidence in the later paragraph supports which claim in the earlier paragraph |
+| Answer | Which result or explanation answers which earlier question |
+| Comparison | On which point the paragraph makes a comparison with the previous paragraph, another method or existing research |
+| Contrast / concession | What is conceded, and which judgment is then adjusted |
+| Condition / dependency | Which condition this paragraph must establish first for the next claim |
+| Emphasis / addition | Which information is added, and whether a new step in the argument is introduced |
+| Closing / linking | How earlier judgments are brought together, or how the task of the next section is introduced |
 
-标签是辅助词汇，可以按原文增加关系名。`relations` 指向明确的段号并附解释；不要默认每对相邻段都必须是递进。不连续的段落可能共同回答一个问题，也可能有跳跃，应说明具体位置。
+The labels are a supporting vocabulary. You can add names of relations to fit the original. Let `relations` point to specific paragraph ids and add an explanation. Do not assume that every pair of adjacent paragraphs must be a progression. Paragraphs that are not adjacent may answer one question together, and there may be jumps. State the specific location.
 
-证据与主张分开：结果段记录“报告了什么”和“用什么检验或图表报告”；讨论段记录“怎样解释”和“解释得到哪种证据支持”。作者提出的机制假设不自动成为已验证机制；相关性不自动成为因果结论。
+Keep evidence and claims apart. For a results paragraph, record "what was reported" and "which test, figure or table it was reported with". For a discussion paragraph, record "how it is explained" and "which evidence supports the explanation". A mechanism that the author proposes as a hypothesis does not automatically become a verified mechanism. A correlation does not automatically become a causal conclusion.
 
-## 4. 追踪句子之间如何衔接
+## 4. Trace how sentences are linked
 
-对用户关注的章节或最能解释写法的段落，按原文给句子编号，如 `sec-1-p03` 第 2–4 句。用户要求逐句分析时，覆盖其指定范围。记下每句交给读者什么信息、承接哪句的概念、主张或悬问，以及下一句推进了什么。关系可以跨句、跨段。区分显式过渡与依赖语义的衔接，指出哪个术语、指代、证据或对比维持了连接。遇到 PDF 断行、缩写或句界不明确，用可核对的短语定位并标记不确定处。
+For the sections the user cares about, or the paragraphs that best explain the way of writing, number the sentences as they appear in the original, such as `sec-1-p03` sentences 2–4. When the user asks for a sentence-by-sentence analysis, cover the scope they specify. Note what information each sentence gives the reader, which sentence's concept, claim or open question it takes up, and what the next sentence moves forward. Relations can cross sentences and paragraphs. Distinguish explicit transitions from links that depend on meaning, and point out which term, reference, piece of evidence or comparison maintains the connection. When PDF line breaks, abbreviations or sentence boundaries are unclear, locate the passage with a short phrase that can be checked and mark what is uncertain.
 
-把有迁移价值的句链改写为表达步骤。例如“陈述当前能做到的事 → 指出在哪个条件下做不到 → 说明该条件为什么与本文任务有关”。这个教学示例需要用户核实前作能力与任务条件，不能直接当成本领域的公认缺口。保留原段号和句序；需要检索时按现有 `kind: logic` 收录，在 `source.location` 记句序，无需改动索引格式。
+Rewrite sentence chains worth reusing as steps of expression. For example: "state what is currently possible → point out under which condition it is not possible → explain why that condition matters for the task of this paper". This teaching example requires the user to verify the capabilities of earlier work and the conditions of the task. It cannot be used directly as a recognized gap in the field. Keep the original paragraph id and sentence number. When it needs to be searchable, save it under the existing `kind: logic` and record the sentence number in `source.location`. The index format does not need to change.
 
-## 5. 汇总为逻辑线和功能树
+## 5. Bring it together in a logic line and a function tree
 
-先保留完整逐段表，再压缩成读者易懂的逻辑线。至少给出节内的段落分工，以及全文的“问题→方法→证据→回答”关系。没有这一形式的论文，按真实组织方式改写。
+First keep the complete paragraph-by-paragraph table, then compress it into a logic line that readers can easily follow. Give at least the division of work between paragraphs within each section, and the relation "question → method → evidence → answer" for the full text. For papers without this form, rewrite it to fit how the paper is really organized.
 
-以下是**待填模板，不是真论文的分析结论**：
+The following is a **template to fill in, not the conclusion of an analysis of a real paper**:
 
 ```text
-<原节标题>
-├─ <段号>【<主功能>】<它提供的具体信息>
-│  删除损失：<缺失什么>
-├─ <段号>【<主功能；辅助功能如有>】<具体任务>
-│  与上段：<关系>，因为<原文连接或内容依赖>
-└─ <段号>【<主功能>】<具体任务>
-   与其他段：回答<段号>中的<问题>
+<original section heading>
+├─ <paragraph id> [<main function>] <the specific information it provides>
+│  Omission loss: <what goes missing>
+├─ <paragraph id> [<main function; supporting functions if any>] <specific task>
+│  Relation to the previous paragraph: <relation>, because <connection or dependency on content in the original>
+└─ <paragraph id> [<main function>] <specific task>
+   Relation to other paragraphs: answers <question> in <paragraph id>
 
-节内逻辑线：<功能A> → <连接理由> → <功能B> → <功能C>
-全文论证线：<研究问题及段号> → <设计回应及段号>
-           → <关键证据及图表/段号> → <结论及段号>
+Logic line within the section: <function A> → <reason for the connection> → <function B> → <function C>
+Argument line of the full text: <research question and paragraph id> → <design response and paragraph id>
+           → <key evidence and figure/table/paragraph id> → <conclusion and paragraph id>
 ```
 
-讲解时解释“每段怎么接住上一段，以及读者到这里已经知道什么”，不要只念标签。补回骨架图的功能说明时，保留原文标题、原始段落数量和统计值。
+In the explanation, describe "how each paragraph takes up the previous one, and what the reader already knows at this point". Do not just read out the labels. When you add function notes to the skeleton map, keep the original headings, the number of original paragraphs and the statistics.
 
-## 6. 入库与检查
+## 6. Save to the library and check
 
-按 [library.md](library.md) 写入段落的 `main_function`、`supporting_functions`、`omission_loss`、`relations`、`evidence`、`interpretation`、`reuse` 和 `conditions`。把有写作价值的段落任务或逻辑链另存为素材，关联原有段号，避免只有抽象标签而失去出处。
+Follow [library.md](library.md) to write the `main_function`, `supporting_functions`, `omission_loss`, `relations`, `evidence`, `interpretation`, `reuse` and `conditions` of each paragraph. Save paragraph tasks or logic chains with writing value separately as assets and link them to the original paragraph ids, so that you do not end up with abstract labels that have lost their source.
 
-结构观察是素材的 `observed`；迁移给用户的段落安排是 `reusable`。使用范围包括文章类型、研究设计、对应章节和支持该论证所需的材料。尤其记录“这种段落任务需要已有何种结果”，便于写作时匹配用户证据。
+The observation of the structure is the `observed` of the asset. The paragraph arrangement passed on to the user is the `reusable`. The scope of use includes the article type, the research design, the corresponding section and the material needed to support the argument. Record in particular "which results must already exist for this paragraph task", so that it can be matched to the user's evidence during writing.
 
-核对本次正文段落是否逐一有记录；多功能段是否保留完整动作；关系是否能指回具体段落；作者主张、作者证据和分析者解释是否分开；没有把范文的具体实验、数据或结论当作用户已经具备的材料。
+Check that: every main-text paragraph in this scope has a record; paragraphs with several functions keep all their actions; relations can be traced to specific paragraphs; the author's claims, the author's evidence and the analyst's explanation are kept apart; the specific experiments, data or conclusions of the exemplar are not treated as material the user already has.

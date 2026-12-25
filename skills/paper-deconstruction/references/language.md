@@ -1,82 +1,82 @@
-# 拆语言：按功能建立可复用句式库
+# Deconstructing language: build a library of reusable sentence patterns by function
 
-本层将表达拆成写作功能和抽象句式。可复用的是组织表达的方式，论文中的研究事实、数据、专有表述和独特措辞仍属于原文，不能只换变量或名词后照搬。
+This layer breaks expression down into writing functions and abstract sentence patterns. What can be reused is the way the expression is organized. The research facts, data, specific phrasing and distinctive wording in the paper still belong to the original; do not copy them with only the variables or nouns replaced.
 
-## 1. 按四类功能找表达
+## 1. Find expressions by four types of function
 
-| 主类 | 可细分的任务 | 常见位置 |
+| Main category | Tasks it can be divided into | Common positions |
 |---|---|---|
-| 引入类 | 交代背景、界定概念、介绍研究趋势、概括已有工作、指出缺口、引出目的、段间转接 | 引言、各节开头和转折处 |
-| 陈述发现类 | 报告结果、报告效应或系数、比较条件、描述趋势、对照已有研究、提出机制解释 | 结果、讨论 |
-| 转折让步类 | 交代范围、承认不确定性、说明适用条件、讨论局限、处理相反证据 | 讨论、局限、解释边界 |
-| 收尾类 | 汇总发现、回答研究问题、说明贡献、提出适用意义、引出未来研究 | 节末、结论 |
+| Introducing | Give background, define a concept, present a research trend, summarize existing work, identify a gap, lead into the aim, move from one paragraph to the next | Introduction, the opening of each section and turning points |
+| Reporting findings | Report a result, report an effect or coefficient, compare conditions, describe a trend, compare with existing research, propose an explanation of the mechanism | Results, discussion |
+| Contrast and concession | State the scope, admit uncertainty, explain the conditions under which something holds, discuss limitations, deal with contrary evidence | Discussion, limitations, boundaries of the interpretation |
+| Closing | Bring the findings together, answer the research question, state the contribution, propose implications within their scope, lead into future research | End of a section, conclusion |
 
-以用户的四类为主分类；细分来自论文实际用途。没有某类合适句式时说明未发现，不为凑齐类别从原文外补入“摘录”。多功能表达注明主功能及辅助功能。
+Use the user's four categories as the main classification; the subdivision comes from what the paper really uses the expression for. If there is no suitable sentence pattern for a category, say that none was found. Do not fill up a category with "excerpts" that do not come from the original. For an expression with several functions, note the main function and the supporting functions.
 
-## 2. 原文证据与可复用模板分开
+## 2. Keep evidence from the original apart from the reusable template
 
-每条记录包含：
+Each record contains:
 
-1. **功能与语境**：这句话在什么章节解决什么表达任务，前后需要什么内容。
-2. **原文依据**：段号、源页或位置，必要时保留支持判断的短片段。遵守来源的引用限制，避免批量长摘录；短片段是分析证据，不是待粘贴到用户论文的模板。
-3. **表达动作**：用普通语言写出顺序，如“先给出分析条件，再报告效应，最后指向证据”。
-4. **抽象模板**：重新组织表达，使用可替换占位符；可提供中文功能说明和英文模板，但不得把自行翻译写成原文摘录。
-5. **替换内容和使用条件**：哪些内容必须由用户自己的数据、方法或文献填写；哪些措辞只有满足特定证据条件才能采用。
+1. **Function and context**: which expressive task this sentence solves in which section, and what content is needed before and after it.
+2. **Evidence in the original**: paragraph id, source page or position, and if necessary a short fragment that supports the judgment. Respect the quotation limits of the source and avoid long excerpts in bulk. A short fragment is evidence for the analysis, not a template to paste into the user's paper.
+3. **Expressive moves**: write the order in plain language, such as "first give the conditions of the analysis, then report the effect, finally point to the evidence".
+4. **Abstract template**: reorganize the expression and use replaceable placeholders. You may explain the function in the user's language and give the template in the language of the text being written, but never present your own translation as an excerpt from the original.
+5. **Content to replace and conditions of use**: which content must be filled in from the user's own data, methods or literature, and which wording may only be used when specific conditions of evidence are met.
 
-保留原句的功能结构，不要求保留原句的字序、连接词或节奏。若表达高度独特，进一步抽象为“写作动作”，不提供与原文近似的整句。不能将“只替换研究对象、变量和数值”作为可接受的迁移方式。
+Keep the functional structure of the original sentence. Its word order, connectives or rhythm do not have to be kept. If the expression is highly distinctive, abstract it further into a "writing move" and do not give a complete sentence that is close to the original. "Replace only the object of study, the variables and the values" is not an acceptable way to transfer a sentence.
 
-## 3. 给模板绑定证据条件
+## 3. Bind conditions of evidence to the template
 
-统计与研究设计相关的句式尤其需要条件：
+Sentence patterns that relate to statistics and research design need conditions most of all:
 
-- “显著”要有对应检验、判定标准和真实结果；模板不能预填显著性、系数或方向。
-- “控制之后”只有实际模型或设计处理了所列因素时才可使用；说明需要列出实际调整项。
-- “预测”取决于原研究与用户研究中的统计含义，不能自动指向未来时间上的预测。
-- “导致/改善/机制”需要用户的证据支持该强度；相关研究可以用关联表达，机制解释可能只是作者提出的假设。
-- “与前作一致/不同”需要核对前作结论及比较条件，不能只插入一篇相关文献。
-- “无差异/等效”不能仅由未显著推出；按实际研究设计和检验结果选择表达。
+- "Significant" needs a corresponding test, a decision criterion and a real result. A template may not have significance, a coefficient or a direction filled in beforehand.
+- "After controlling for" may only be used when the actual model or design dealt with the factors listed. The explanation must list the items actually adjusted for.
+- "Predict" depends on the statistical meaning in the original study and in the user's study. It does not automatically refer to a prediction about the future.
+- "Cause / improve / mechanism" needs evidence from the user that supports this strength. Correlational research can use wording for associations. An explanation of the mechanism may be only a hypothesis put forward by the authors.
+- "Consistent with / different from previous work" requires a check of the conclusions and the conditions of comparison of that previous work. Inserting a related reference is not enough.
+- "No difference / equivalent" cannot be derived from a non-significant result alone. Choose the expression according to the actual research design and test results.
 
-不要在通用模板中强行要求 p 值、标准差、小数位或固定报告风格；从范文观察其实际表达，再与用户统计输出及目标刊会要求匹配。
+Do not make a p value, a standard deviation, a number of decimals or a fixed reporting style mandatory in a general template. Observe how the exemplar really expresses it, then match that with the user's statistical output and the requirements of the target venue.
 
-## 4. 输出示意
+## 4. Sketch of the output
 
-下列是**原创模板演示，不是论文原句或真实结果**：
+The following is a **demonstration with original templates, not a sentence from a paper and not a real result**:
 
 ```text
-素材：<素材编号>
-主类：陈述发现类
-细分功能：在说明模型条件后报告估计结果
-原文依据：<论文；段号；页/位置；必要的短片段>
-观察：<原句先交代什么，再报告什么，如何连接图表>
-表达动作：分析条件 → 估计结果 → 证据位置
-重写模板：在<实际模型/分析条件>下，<关系或效应>
-          的估计为<用户结果>（见<用户图/表>）。
-需填材料：真实分析条件、估计值与必要的不确定性信息、图表号。
-使用条件：用户确实完成该分析；结果强度和术语与其研究设计相符。
+Asset: <asset id>
+Main category: reporting findings
+Specific function: report an estimate after stating the conditions of the model
+Evidence in the original: <paper; paragraph id; page/position; short fragment if necessary>
+Observation: <what the original sentence states first, what it reports next, how it connects to the figure or table>
+Expressive moves: conditions of the analysis → estimate → position of the evidence
+Rewritten template: Under <actual model/conditions of the analysis>, the estimate of
+          <relation or effect> is <user's result> (see <user's figure/table>).
+Material to fill in: the real conditions of the analysis, the estimate with the necessary information on uncertainty, the figure or table number.
+Conditions of use: the user really carried out this analysis; the strength of the result and the terms fit the user's research design.
 ```
 
 ```text
-主类：转折让步类
-细分功能：把结论限定在实际观察范围
-表达动作：明确已获得证据 → 说明尚未回答的范围 → 提出所需验证
-重写模板：本研究在<观察范围>内支持<用户自己的结论>。
-          对<尚未覆盖的情形>，还需要<具体证据或设计>检验。
-原文依据：<实际来源位置；没有来源时注明原创写作模板>
-使用条件：结论与观察范围真实；后续工作对应实际未解决的问题。
+Main category: contrast and concession
+Specific function: limit the conclusion to the scope actually observed
+Expressive moves: state the evidence obtained → explain the scope not yet answered → propose the verification needed
+Rewritten template: Within <scope observed>, this study supports <user's own conclusion>.
+          For <situations not yet covered>, <specific evidence or design> is still needed as a test.
+Evidence in the original: <actual position in the source; if there is no source, note that this is an original writing template>
+Conditions of use: the conclusion and the scope observed are real; the follow-up work corresponds to a question that is really unsolved.
 ```
 
-交付时将“原文短片段”和“重写模板”放在不同列或明确标记，避免读者误以为模板来自原句照抄。
+On delivery, put the "short fragment from the original" and the "rewritten template" in separate columns or mark them clearly, so that the reader does not think that the template was copied from the original sentence.
 
-## 5. 入库与辅助写作
+## 5. Save to the library and support the writing
 
-按 [library.md](library.md) 将语言素材保存到 `materials`：`function` 为用途，`observed` 为原文表达分析，`reusable` 为重写模板或表达动作，`conditions` 为适用条件，`source` 为原文位置和允许保留的短片段。原创模板注明其依据为分析者重写；不虚构论文出处。
+Save language assets to `materials` according to [library.md](library.md): `function` is the use, `observed` is the analysis of the expression in the original, `reusable` is the rewritten template or the expressive moves, `conditions` holds the conditions of use, and `source` holds the position in the original and the short fragment that may be kept. For an original template, note that it is based on a rewrite by the analyst. Do not invent a paper as its source.
 
-检索时按章节、功能、研究设计及证据类型找模板，而不是按原句中的主题词替换。用于用户论文前，先匹配用户材料，再选模板、重写句子、核对事实和结论强度。如果用户尚无结果，保留占位符或请求真实材料，不生成“合理”的系数和发现。
+When searching, find templates by section, function, research design and type of evidence, not by replacing the topic words in the original sentence. Before using a template for the user's paper, first match the user's material, then choose the template, rewrite the sentence, and check the facts and the strength of the conclusion. If the user has no results yet, keep the placeholders or ask for the real material. Do not generate "plausible" coefficients and findings.
 
-核对每条模板是否仍依赖原文独特措辞；是否明确可替换内容；是否有来源；统计和因果措辞是否附适用条件；归档中是否混淆了原文摘录、翻译、抽象动作和原创重写。
+Check for each template whether it still depends on distinctive wording from the original; whether it is clear which content can be replaced; whether it has a source; whether statistical and causal wording comes with conditions of use; and whether the archive mixes up excerpts from the original, translations, abstract moves and original rewrites.
 
-## 6. 归纳语言风格
+## 6. Summarize the language style
 
-按目标语言和章节比较实际样本。观察作者怎样放置主张和主题句、安排已知与新信息、选择人称与语态、控制术语及句子密度、连接句子、表达结论强弱，以及把引文与数字放在何处。选能体现差异的原文位置，描述它对理解的作用，再写成可执行的建议。比如，“比较结果段先点明比较对象和观察范围，再给支持该判断的数字”，并注明需要哪些实际数据。用户有自己的写作偏好时，单独记录它来自作者，而非范文。
+Compare real samples by target language and section. Observe how the authors place claims and topic sentences, arrange known and new information, choose person and voice, control terms and sentence density, connect sentences, express how strong a conclusion is, and where they put citations and numbers. Choose positions in the original that show the differences, describe what they do for understanding, and then turn that into advice that can be carried out. For example: "In a paragraph that compares results, first name what is compared and the scope observed, then give the numbers that support the judgment", with a note on which actual data are needed. If the user has writing preferences of their own, record separately that these come from the user as author and not from an exemplar.
 
-同一作者的习惯、某种文章类型或章节的惯例、刊会的正式规定分别标明。中文和英文可以共享论证动作，具体措辞按目标语言重写。有计量价值时说明观察范围和计量口径，避免用范文的句长、段长或连接词频率给所有稿件设硬指标。需要客观量化英文范文的语法特征、句法模板重复度、学术元话语配比或草稿偏差时，可按 [linguistics.md](linguistics.md) 调用 `scripts/linguistics.py` 辅助定位，再回到原文例句做判断。
+Label each of these separately: the habits of one author, the conventions of an article type or section, and the formal rules of the venue. Dutch and English texts can share argumentative moves; rewrite the exact wording in the target language. Where measuring is useful, state the scope observed and the way of counting, and do not turn the sentence length, paragraph length or frequency of connectives of an exemplar into hard targets for every manuscript. When you need objective figures on the grammatical features of an English exemplar, the repetition of its syntactic templates, its mix of academic metadiscourse, or the deviations of a draft, you can call `scripts/linguistics.py` according to [linguistics.md](linguistics.md) to help locate them. Then return to the example sentences in the original to judge.
